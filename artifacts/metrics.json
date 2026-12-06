@@ -1,0 +1,264 @@
+{
+  "version": "1.0.0",
+  "trained_at": "2026-12-06T05:17:02.863419+00:00",
+  "data": {
+    "train": 2800,
+    "val": 600,
+    "test": 600,
+    "split": "chronological 70/15/15"
+  },
+  "model_selection_val_macro_f1": {
+    "majority_baseline": 0.0454,
+    "complement_nb": 0.9754,
+    "linear_svm_calibrated": 0.9754,
+    "logistic_regression": 0.9754
+  },
+  "test": {
+    "category": {
+      "model": "logistic_regression",
+      "accuracy": 0.9617,
+      "macro_f1": 0.9628,
+      "ece": 0.0261,
+      "per_class": {
+        "Electrical": {
+          "precision": 0.944,
+          "recall": 0.944,
+          "f1-score": 0.944,
+          "support": 71.0
+        },
+        "Finishes": {
+          "precision": 0.96,
+          "recall": 0.96,
+          "f1-score": 0.96,
+          "support": 151.0
+        },
+        "Fire Safety": {
+          "precision": 0.983,
+          "recall": 0.95,
+          "f1-score": 0.966,
+          "support": 60.0
+        },
+        "Plant & Equipment": {
+          "precision": 1.0,
+          "recall": 0.975,
+          "f1-score": 0.987,
+          "support": 40.0
+        },
+        "Plumbing": {
+          "precision": 0.962,
+          "recall": 0.949,
+          "f1-score": 0.955,
+          "support": 79.0
+        },
+        "Structural": {
+          "precision": 0.957,
+          "recall": 0.936,
+          "f1-score": 0.946,
+          "support": 47.0
+        },
+        "Waterproofing": {
+          "precision": 0.939,
+          "recall": 0.975,
+          "f1-score": 0.957,
+          "support": 79.0
+        },
+        "Working at Height": {
+          "precision": 0.973,
+          "recall": 1.0,
+          "f1-score": 0.986,
+          "support": 73.0
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "Electrical",
+          "Finishes",
+          "Fire Safety",
+          "Plant & Equipment",
+          "Plumbing",
+          "Structural",
+          "Waterproofing",
+          "Working at Height"
+        ],
+        "matrix": [
+          [
+            67,
+            0,
+            0,
+            0,
+            1,
+            0,
+            3,
+            0
+          ],
+          [
+            3,
+            145,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            2,
+            57,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            39,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            75,
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            1,
+            44,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            77,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            73
+          ]
+        ]
+      }
+    },
+    "severity": {
+      "macro_f1_argmax": 0.8981,
+      "macro_f1_tuned": 0.9036,
+      "critical_argmax": {
+        "recall": 0.9,
+        "precision": 0.928
+      },
+      "critical_tuned_threshold": {
+        "recall": 0.96,
+        "precision": 0.897
+      },
+      "critical_tuned_plus_rules": {
+        "recall": 0.96,
+        "precision": 0.897
+      },
+      "critical_missed_below_high_argmax": 0,
+      "critical_missed_below_high_final": 0,
+      "critical_threshold": 0.32
+    },
+    "routing": {
+      "auto_assign_rate": 0.813,
+      "auto_assign_category_accuracy": 0.959,
+      "human_review_rate": 0.187
+    }
+  },
+  "latency_ms_per_report_cpu": 3.65,
+  "drift": {
+    "heldout_test": {
+      "n": 600,
+      "category_psi": 0.0215,
+      "oov_rate": 0.0092,
+      "baseline_oov_rate": 0.0106,
+      "mean_confidence": 0.9467,
+      "baseline_mean_confidence": 0.9472,
+      "category_distribution": {
+        "Electrical": 0.118,
+        "Finishes": 0.252,
+        "Fire Safety": 0.097,
+        "Plant & Equipment": 0.065,
+        "Plumbing": 0.13,
+        "Structural": 0.077,
+        "Waterproofing": 0.137,
+        "Working at Height": 0.125
+      },
+      "alerts": [],
+      "status": "OK"
+    },
+    "new_project_batch": {
+      "n": 400,
+      "category_psi": 0.412,
+      "oov_rate": 0.2138,
+      "baseline_oov_rate": 0.0106,
+      "mean_confidence": 0.6347,
+      "baseline_mean_confidence": 0.9472,
+      "category_distribution": {
+        "Electrical": 0.245,
+        "Finishes": 0.113,
+        "Fire Safety": 0.065,
+        "Plant & Equipment": 0.25,
+        "Plumbing": 0.077,
+        "Structural": 0.043,
+        "Waterproofing": 0.163,
+        "Working at Height": 0.045
+      },
+      "alerts": [
+        "Prediction distribution shift: PSI=0.41 > 0.2",
+        "Vocabulary drift: OOV 21.4% vs baseline 1.1%",
+        "Confidence drop: 0.63 vs baseline 0.95"
+      ],
+      "status": "ALERT"
+    },
+    "new_project_batch_accuracy": 0.6525
+  },
+  "retrieval": {
+    "bm25": {
+      "recall@1": 0.914,
+      "recall@3": 0.971,
+      "mrr@10": 0.944
+    },
+    "dense": {
+      "recall@1": 0.914,
+      "recall@3": 0.971,
+      "mrr@10": 0.944
+    },
+    "hybrid": {
+      "recall@1": 0.914,
+      "recall@3": 0.971,
+      "mrr@10": 0.944
+    }
+  },
+  "rag": {
+    "in_scope_answer_rate": 1.0,
+    "off_topic_abstain_rate": 1.0,
+    "mean_grounding_extractive": 1.0,
+    "citation_hit_rate": 0.971
+  },
+  "train_seconds": 6.5
+}

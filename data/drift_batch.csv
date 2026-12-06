@@ -1,0 +1,401 @@
+report_id,created_at,text,category,severity
+D00000,2026-11-20T08:00:00,ev charger isolator not labelled at stairwell a,Electrical,Medium
+D00001,2026-11-20T08:00:00,"Gas smell near meter at grid line F/9, reporetd by site manager",Plumbing,Critical
+D00002,2026-11-20T08:00:00,PV array string cable unsupported on roof at lift core - urgent?,Electrical,High
+D00003,2026-11-20T08:00:00,rooftop solar rail fixings penetrate membrane at unit 108.,Waterproofing,High
+D00004,2026-11-20T08:00:00,Battery storage unit overheating at roof plant room!!,Electrical,Critical
+D00005,2026-11-20T08:00:00,battery storage unit overheaitng at lift core,Electrical,Critical
+D00006,2026-11-20T08:00:00,"CRACK IN SLAB EDGE AT LIFT CORE APPROX 11MM WIDE AND APPEARS TO BE WIDENING, CLIENT NOTICED DURING INSPECTION, PLEASE ADVISE",Structural,Critical
+D00007,2026-11-20T08:00:00,"burst pipe flooding kitchen at stairwlel a, found during walkthrough",Plumbing,Critical
+D00008,2026-11-20T08:00:00,heat pump condensate draining onto deck at roof plant room.,Plumbing,Medium
+D00009,2026-11-20T08:00:00,rooftop solar rail fixings penetrate membrane at roof plant room,Waterproofing,High
+D00010,2026-11-20T08:00:00,rooftop solar rail fixings penetrate membrane at lift core,Waterproofing,High
+D00011,2026-11-20T08:00:00,"concrete pump pre-start checklist not completed at grid line b/9, public footpath directly below, reported by site manager, painter waiting to finish area!!",Plant & Equipment,Medium
+D00012,2026-11-20T08:00:00,Heat pump condensate draining onto deck at lift core - urgent?,Plumbing,Medium
+D00013,2026-11-20T08:00:00,battery storage unit overheating at unit 109,Electrical,Critical
+D00014,2026-11-20T08:00:00,PV array string cable unsupported on roof at lvl 2 east wing,Electrical,High
+D00015,2026-11-20T08:00:00,"Silicone bead uneven around bath in bathroom at satirwell C, reported by site manager, fire engineer visiting tomorrow",Finishes,Low
+D00016,2026-11-20T08:00:00,"Honeycombing visible on precast panel after formwork stripped at lift core, plumber to check",Structural,Medium
+D00017,2026-11-20T08:00:00,"paint scuffed on wall in ensuite at grid line h/2, public footpath directly below.",Finishes,Low
+D00018,2026-11-20T08:00:00,"missing bolts on steel connection at basement carpark b1, pls advise, photo attached, engineer to review",Structural,High
+D00019,2026-11-20T08:00:00,Battery storage unit overheating at grid line A/3,Electrical,Critical
+D00020,2026-11-20T08:00:00,Charger bollard damaged by vehicle at stairwell B...,Electrical,Medium
+D00021,2026-11-20T08:00:00,"benchtop chipped in laundry at lift core, subbie notified - urgent?",Finishes,Low
+D00022,2026-11-20T08:00:00,"Gap between skirting and floor in laundry at basement carpark B1, client noticed during inspection, fire engineer visiting tomorrow...",Finishes,Low
+D00023,2026-11-20T08:00:00,solar inverter fault light on at basement carpark b1,Electrical,Medium
+D00024,2026-11-20T08:00:00,"mmebrane lap not sealed at lift core, please advise...",Waterproofing,Medium
+D00025,2026-11-20T08:00:00,charger bollard damaged by vehicle at roof plant room,Electrical,Medium
+D00026,2026-11-20T08:00:00,"Cable tray overloaded and sagging at level 3 west wing, injury reported, first aid given, no immediate risk",Electrical,High
+D00027,2026-11-20T08:00:00,"Silicone bead uneven around bath in bedroom at unit 1101, please advise...",Finishes,Low
+D00028,2026-11-20T08:00:00,PV array string cable unsupported on roof at grid line G/8,Electrical,High
+D00029,2026-11-20T08:00:00,Hydraulic oil leak from excavator at basement carpark B3,Plant & Equipment,Medium
+D00030,2026-11-20T08:00:00,"extension lead w/ damaged insulation at basement carpark b1, please advise",Electrical,High
+D00031,2026-11-20T08:00:00,Worker observed not clipped on in EWP basket at grid line B/9,Working at Height,High
+D00032,2026-11-20T08:00:00,Battery storage unit overheating at lift core,Electrical,Critical
+D00033,2026-11-20T08:00:00,"dripping tap in enusite at lift core, contr rectifying today - urgent?",Plumbing,Low
+D00034,2026-11-20T08:00:00,"extension lead with damaged insulation at lift core, repeat issue, reported last week as well",Electrical,Critical
+D00035,2026-11-20T08:00:00,Heat pump condensate draining onto deck at unit 609.,Plumbing,Medium
+D00036,2026-11-20T08:00:00,ev charger isolator not labelled at roof plant room - urgent?,Electrical,Medium
+D00037,2026-11-20T08:00:00,"temporary power lead lying in water at lift core, pls advise",Electrical,Critical
+D00038,2026-11-20T08:00:00,ROOFTOP SOLAR RAIL FIXINGS PENETRATE MEMBRANE AT GRID LINE C/7,Waterproofing,High
+D00039,2026-11-20T08:00:00,"Burst pipe flooding bedroom at basement carpark B3, no immediate risk...",Plumbing,High
+D00040,2026-11-20T08:00:00,"Damp patch on platserboard at unit 104, moisture reading 30%, no immediate risk, reported by site manager - urgent?",Waterproofing,Low
+D00041,2026-11-20T08:00:00,battery storage unit overheating at unit 321,Electrical,Critical
+D00042,2026-11-20T08:00:00,"active leak through ceiling at grid line f/2, water dripping onto floor, contractor rectifying today, engineer to review",Waterproofing,Medium
+D00043,2026-11-20T08:00:00,charger bollard damaged by vehicle at unit 215 - urgent?,Electrical,Medium
+D00044,2026-11-20T08:00:00,battery storage unit overheating at lvl 9 north wing,Electrical,Critical
+D00045,2026-11-20T08:00:00,"pipe lagging missing in ceiling space at stairwell b, subbie notified, found during walkthrough - urgent?",Plumbing,Low
+D00046,2026-11-20T08:00:00,Installer on roof without harness fitting PV panels at basement carpark B3...,Working at Height,Critical
+D00047,2026-11-20T08:00:00,"Edge protetcion missing on slab edge at grid line B/3, area already cordoned off",Working at Height,High
+D00048,2026-11-20T08:00:00,"PAINT SCUFFED ON WALL IN ENSUITE AT STAIRWELL C, PUBLIC FOOTPATH DIRECTLY BELOW, FOUND DURING WALKTHROUGH...",Finishes,Medium
+D00049,2026-11-20T08:00:00,Bobcat operating w/o spotter near pedestrians at roof plant room,Plant & Equipment,High
+D00050,2026-11-20T08:00:00,installer on roof w/o harness fitting pv panels at stairwell b,Working at Height,Critical
+D00051,2026-11-20T08:00:00,Heat pump condensate draining onto deck at unit 406,Plumbing,Medium
+D00052,2026-11-20T08:00:00,"cable tray overloaded & sagging at basement carpark b2, photo attached",Electrical,Medium
+D00053,2026-11-20T08:00:00,installer on roof w/o harness fitting pv panels at lift core.,Working at Height,Critical
+D00054,2026-11-20T08:00:00,"pipe joint weeping under sink in plant room at unit 116, please advise",Plumbing,Medium
+D00055,2026-11-20T08:00:00,INSTALLER ON ROOF WITHOUT HARNESS FITTING PV PANELS AT LIFT CORE,Working at Height,Critical
+D00056,2026-11-20T08:00:00,"gas smell near meter at stairwell b, injury reported, first aid given",Plumbing,Critical
+D00057,2026-11-20T08:00:00,Solar invetrer fault light on at stairwell B,Electrical,Medium
+D00058,2026-11-20T08:00:00,installer on roof w/o harness fitting pv panels at basement carpark b3,Working at Height,Critical
+D00059,2026-11-20T08:00:00,Battery storage unit overheating at stairwell C...,Electrical,Critical
+D00060,2026-11-20T08:00:00,charger bollard damaged by vehicle at roof plant room.,Electrical,Medium
+D00061,2026-11-20T08:00:00,"damp patch on plasterboard at basement carpark b3, moisture reading 4%, pls advise",Waterproofing,Medium
+D00062,2026-11-20T08:00:00,"harness anchor point not certified at lift core, ijnury reported, first aid given, area already cordoned off, plumber to check!!",Working at Height,Critical
+D00063,2026-11-20T08:00:00,Telehandler pre-start checklist not complteed at level 1 south wing,Plant & Equipment,Low
+D00064,2026-11-20T08:00:00,CHARGER BOLLARD DAMAGED BY VEHICLE AT ROOF PLANT ROOM,Electrical,Medium
+D00065,2026-11-20T08:00:00,"shower waterproofing failed flood test in bedroom at unit 1206, pls advise",Waterproofing,High
+D00066,2026-11-20T08:00:00,PV ARRAY STRING CABLE UNSUPPORTED ON ROOF AT UNIT 713.,Electrical,High
+D00067,2026-11-20T08:00:00,pv array string cable unsupported on roof at roof plant room!!,Electrical,High
+D00068,2026-11-20T08:00:00,"sprinkler head painted over at lift core, found during walkthrough",Fire Safety,Medium
+D00069,2026-11-20T08:00:00,Battery storage unit overheating at lift core,Electrical,Critical
+D00070,2026-11-20T08:00:00,charger bollard damaged by vehicle at basement carpark b1!!,Electrical,Medium
+D00071,2026-11-20T08:00:00,"Missing head flashing above window at lift core, workers present in the area",Waterproofing,High
+D00072,2026-11-20T08:00:00,"pipe lagging missing in celiing space at lvl 6 south wing, reported by site manager - urgent?",Plumbing,Low
+D00073,2026-11-20T08:00:00,Battery storage unit overheating at basement carpark B1 - urgent?,Electrical,Critical
+D00074,2026-11-20T08:00:00,installer on roof w/o harness fitting pv panels at stairwell a...,Working at Height,Critical
+D00075,2026-11-20T08:00:00,"Carpet lifting at seam in lobby at stairwell A, workers present in the area, photo attached!!",Finishes,High
+D00076,2026-11-20T08:00:00,"Telehandler reversing alarm not working at stairwell B, reported by site manager!!",Plant & Equipment,Medium
+D00077,2026-11-20T08:00:00,pv array string cable unsuppotred on roof at unit 227!!,Electrical,High
+D00078,2026-11-20T08:00:00,"Harness anchor point not certified at stairwell C, injury reported, first aid given...",Working at Height,Critical
+D00079,2026-11-20T08:00:00,"Scaffold tag out of date at lvl 7 north wing, contractor rectifying today...",Working at Height,Low
+D00080,2026-11-20T08:00:00,"Door not closing properly in corridor at unit 215, photo attached",Finishes,Low
+D00081,2026-11-20T08:00:00,SOLAR INVERTER FAULT LIGHT ON AT ROOF PLANT ROOM,Electrical,Medium
+D00082,2026-11-20T08:00:00,"fire extinguisher missing from bracket at unit 112, please advise - urgent?",Fire Safety,Medium
+D00083,2026-11-20T08:00:00,Charger bolalrd damaged by vehicle at unit 1115,Electrical,Medium
+D00084,2026-11-20T08:00:00,installer on roof w/o harness fitting pv paenls at basement carpark b1,Working at Height,Critical
+D00085,2026-11-20T08:00:00,charger bollard damaged by vehicle at level 4 north wing...,Electrical,Medium
+D00086,2026-11-20T08:00:00,Ladder not secured or tied off at grid line F/9,Working at Height,Medium
+D00087,2026-11-20T08:00:00,rooftop solar rail fixings penetrate membrane at stairwlel b,Waterproofing,High
+D00088,2026-11-20T08:00:00,Heat pump condensate draining onto deck at lift core,Plumbing,Medium
+D00089,2026-11-20T08:00:00,Installer on roof w/o harness fitting PV panels at basement carpark B1,Working at Height,Critical
+D00090,2026-11-20T08:00:00,PV ARRAY STRING CBALE UNSUPPORTED ON ROOF AT BASEMENT CARPARK B1,Electrical,High
+D00091,2026-11-20T08:00:00,charger bollard damaged by vehicle at grid line h/6,Electrical,Medium
+D00092,2026-11-20T08:00:00,PV array string cable unsupported on roof at roof plant room,Electrical,High
+D00093,2026-11-20T08:00:00,"rebar exposed on beam at grid line d/1, cover concrete spalled, rptd by site manager, scaffold being dismantled next door - urgent?",Structural,High
+D00094,2026-11-20T08:00:00,"core hole dirlled through column at grid line d/8 wihtout engineer approavl, contractor rectifying today",Structural,Medium
+D00095,2026-11-20T08:00:00,Heat pump condensate draining onto deck at roof plant room.,Plumbing,Medium
+D00096,2026-11-20T08:00:00,Installer on roof without harness fitting PV panels at level 2 west wing...,Working at Height,Critical
+D00097,2026-11-20T08:00:00,"penetration through fire rated wall not fire stopped at grid line b/5, found during walkthrough, injury reported, first aid gvien...",Fire Safety,Critical
+D00098,2026-11-20T08:00:00,"Honeycombing visible on slab edge after formwork stripped at unit 812, rptd by site manager.",Structural,Low
+D00099,2026-11-20T08:00:00,"fire door propped open with a wedge at roof plant room, photo attached.",Fire Safety,High
+D00100,2026-11-20T08:00:00,Exit sign not illuminated at lift core!!,Fire Safety,Medium
+D00101,2026-11-20T08:00:00,heat pump condensate draining onto deck at grid line a/2...,Plumbing,Medium
+D00102,2026-11-20T08:00:00,solar inverter fault light on at lift core,Electrical,Medium
+D00103,2026-11-20T08:00:00,Rooftop solar rail fixings penetrate membrane at stairwell D,Waterproofing,High
+D00104,2026-11-20T08:00:00,Charger bollard damaged by vehicle at lift core,Electrical,Medium
+D00105,2026-11-20T08:00:00,"Water tracking down wall into electrical riser at lift core, client noticed during inspection.",Waterproofing,Critical
+D00106,2026-11-20T08:00:00,EV charger isolator not labelled at lift core,Electrical,Medium
+D00107,2026-11-20T08:00:00,"bracket fixing to column loose at unit 1080, please advise, contr rectifying today",Structural,Low
+D00108,2026-11-20T08:00:00,"Telehandler pre-start checklist not completed at stairwell D, found during walkthrough, electrician on site this afternoon",Plant & Equipment,Low
+D00109,2026-11-20T08:00:00,battery storage unit overheating at grid line f/3,Electrical,Critical
+D00110,2026-11-20T08:00:00,EV charger isolator not labelled at stairwell C,Electrical,Medium
+D00111,2026-11-20T08:00:00,Heat pump condensate draining onto deck at lift core,Plumbing,Medium
+D00112,2026-11-20T08:00:00,Heat pump condensate draining onto deck at roof plant room,Plumbing,Medium
+D00113,2026-11-20T08:00:00,"damp patch on plasterboard at lvl 1 south wing, moisture reading 25%, subbie notified, electrician on site this afternoon.",Waterproofing,Medium
+D00114,2026-11-20T08:00:00,Rooftop solar rail fixings penetrate membrane at basement carpark B3,Waterproofing,High
+D00115,2026-11-20T08:00:00,Installer on roof without harness fitting PV panels at grid line E/4,Working at Height,Critical
+D00116,2026-11-20T08:00:00,Solar inverter fault light on at unit 412 - urgent?,Electrical,Medium
+D00117,2026-11-20T08:00:00,fire extinguisher missing from bracket at unit 622...,Fire Safety,Medium
+D00118,2026-11-20T08:00:00,"Pipe joint weeping under sink in plant room at basement carpark B1, area alrdy cordoned off",Plumbing,Low
+D00119,2026-11-20T08:00:00,"Bracket fixing to beam loose at level 4 north wing, contractor rectifying today, please advise.",Structural,Low
+D00120,2026-11-20T08:00:00,battery storgae unit overheating at grid line f/7 - urgent?,Electrical,Critical
+D00121,2026-11-20T08:00:00,INSTALLER ON ROOF W/O HARNESS FITTING PV PANELS AT GRID LINE H/9.,Working at Height,Critical
+D00122,2026-11-20T08:00:00,ev charger isolator not labelled at stairwell a,Electrical,Medium
+D00123,2026-11-20T08:00:00,Installer on roof without harness fitting PV panels at lift core,Working at Height,Critical
+D00124,2026-11-20T08:00:00,Battery storage unit overheating at unit 1102...,Electrical,Critical
+D00125,2026-11-20T08:00:00,"Missing bolts on steel connection at unit 616, engineer to review",Structural,High
+D00126,2026-11-20T08:00:00,Battery storage unit overheating at lvl 10 north wing.,Electrical,Critical
+D00127,2026-11-20T08:00:00,"water ponding on roof membrnae at basement carpark b3 after rain, please advise",Waterproofing,Medium
+D00128,2026-11-20T08:00:00,Solar inverter fault light on at stairwell C,Electrical,Medium
+D00129,2026-11-20T08:00:00,"Worker fell from step ladder at grid line H/3, engineer to review",Working at Height,Critical
+D00130,2026-11-20T08:00:00,SOLAR INVERTER FAULT LIGHT ON AT ROOF PLANT ROOM,Electrical,Medium
+D00131,2026-11-20T08:00:00,PV array string cable unsupported on roof at grid line B/4 - urgent?,Electrical,High
+D00132,2026-11-20T08:00:00,rooftop solar rail fixings penetrate membrane at unit 1115!!,Waterproofing,High
+D00133,2026-11-20T08:00:00,Heat pump condensate draining onto deck at unit 929!!,Plumbing,Medium
+D00134,2026-11-20T08:00:00,pv array string cable unsupported on roof at basement carpark b2,Electrical,High
+D00135,2026-11-20T08:00:00,Heat pump condensate draining onto deck at roof plant room,Plumbing,Medium
+D00136,2026-11-20T08:00:00,Installer on roof without harness fitting PV panels at basement carpark B2,Working at Height,Critical
+D00137,2026-11-20T08:00:00,Battery storage unit overheating at level 8 south wing.,Electrical,Critical
+D00138,2026-11-20T08:00:00,"water tracking down wall into electrical riser at roof plant room, subbie notified, also some water on the floor nearby",Waterproofing,Critical
+D00139,2026-11-20T08:00:00,"Bracket fixing to column loose at stairwell D, crane booked for thursday",Structural,Medium
+D00140,2026-11-20T08:00:00,PV ARRAY STRING CABLE UNSUPPORTED ON ROOF AT LIFT CORE,Electrical,High
+D00141,2026-11-20T08:00:00,"Carpet lifting at seam in corridor at unit 423, rptd by site manager, injury reported, first aid given!!",Finishes,Critical
+D00142,2026-11-20T08:00:00,"Pipe lagging missing in ceiling space at stairwell C, fonud during walkthrough, area alrdy corodned off",Plumbing,Low
+D00143,2026-11-20T08:00:00,HEAT PUMP CONDENSATE DRAINING ONTO DECK AT GRID LINE D/3,Plumbing,Medium
+D00144,2026-11-20T08:00:00,battery storage unit overheating at basement carpark b2,Electrical,Critical
+D00145,2026-11-20T08:00:00,Rooftop solar rail fixings penetrate membrane at unit 305,Waterproofing,High
+D00146,2026-11-20T08:00:00,"fire alram zone isolated while hot works underway at basement carpark b2, subbie notified, pls advise",Fire Safety,Critical
+D00147,2026-11-20T08:00:00,solar inevrter fault light on at roof plant room,Electrical,Medium
+D00148,2026-11-20T08:00:00,pv array string cable unsupported on roof at lift core,Electrical,High
+D00149,2026-11-20T08:00:00,"sprinkler head painted over at leevl 4 south wing, photo attached...",Fire Safety,Medium
+D00150,2026-11-20T08:00:00,PV array stirng cable unsupported on roof at grid line F/9,Electrical,High
+D00151,2026-11-20T08:00:00,battery storage unit overheating at grid line g/7,Electrical,Critical
+D00152,2026-11-20T08:00:00,gas smell near meter at stairwell b.,Plumbing,Critical
+D00153,2026-11-20T08:00:00,"Fire alarm zone isolated while hot works underway at basement carpark B2, workers present in the area!!",Fire Safety,Critical
+D00154,2026-11-20T08:00:00,Paint scuffed on wall in kitchen at basement carpark B3,Finishes,Low
+D00155,2026-11-20T08:00:00,"concrete pump reversing alarm not working at level 4 north wing, photo attached, subbie notified",Plant & Equipment,Medium
+D00156,2026-11-20T08:00:00,Solar inverter fault light on at roof plant room,Electrical,Medium
+D00157,2026-11-20T08:00:00,Solar inverter fault light on at stairwell C,Electrical,Medium
+D00158,2026-11-20T08:00:00,Battery storage unit overheating at grid line H/8,Electrical,Critical
+D00159,2026-11-20T08:00:00,"Core hole drilled through beam at unit 705 w/o engineer approval, rptd by site manager",Structural,High
+D00160,2026-11-20T08:00:00,"cover plate missing from power outlet at roof plant room, subbie notified, injury reported, first aid given",Electrical,Critical
+D00161,2026-11-20T08:00:00,heat pump condensate draining onto deck at grid line f/1 - urgent?,Plumbing,Medium
+D00162,2026-11-20T08:00:00,"ladder not secured or tied off at basement carpark b2, found during walkthrough.",Working at Height,Medium
+D00163,2026-11-20T08:00:00,pv array string cable unsupported on roof at stairwell a.,Electrical,High
+D00164,2026-11-20T08:00:00,PV ARRAY STRING CABLE UNSUPPORTED ON ROOF AT LEVEL 11 NORTH WING...,Electrical,High
+D00165,2026-11-20T08:00:00,"penetration through fire rated wall not fire stopped at lift core, please advise",Fire Safety,High
+D00166,2026-11-20T08:00:00,battery storage unit overheating at unit 515,Electrical,Critical
+D00167,2026-11-20T08:00:00,"LIGHT FITTING NOT WORKING IN LOBBY AT STAIRWELL D, PLEASE ADVISE, ALSO SOME WATER ON THE FLOOR NEARBY",Electrical,Low
+D00168,2026-11-20T08:00:00,"active leak through ceiling at basement carpark b3, water dripping onto floor",Waterproofing,High
+D00169,2026-11-20T08:00:00,"Intumescent sealant cracked around service penetration at unit 108, rptd by site manager",Fire Safety,Medium
+D00170,2026-11-20T08:00:00,Installer on roof without harness fitting PV panels at unit 1109,Working at Height,Critical
+D00171,2026-11-20T08:00:00,Installer on roof without harness fitting PV panels at lvl 9 north wing.,Working at Height,Critical
+D00172,2026-11-20T08:00:00,"fire extinguisher missing from bracekt at basement carpark b1, subbie notified, crane booked for thursday!!",Fire Safety,Medium
+D00173,2026-11-20T08:00:00,"crack in footing at stairwell b approx 26mm wide & appears to be widening, reported by site manager",Structural,Critical
+D00174,2026-11-20T08:00:00,heat pump condensate draining onto deck at lift core,Plumbing,Medium
+D00175,2026-11-20T08:00:00,"paint scuffed on wall in corridor at basement carpark b3, client noticed during inspection, public footpath directly below, electrician on site this afternoon...",Finishes,Medium
+D00176,2026-11-20T08:00:00,heat pump condensate draining onto deck at level 5 north wing,Plumbing,Medium
+D00177,2026-11-20T08:00:00,pv array string cable unsupported on roof at roof plant room - urgent?,Electrical,High
+D00178,2026-11-20T08:00:00,Water tracking down wall into electrical riser at lift core,Waterproofing,Critical
+D00179,2026-11-20T08:00:00,Installer on roof without harness fitting PV panels at lift core,Working at Height,Critical
+D00180,2026-11-20T08:00:00,Charger bollard damaged by vehicle at stairwell A...,Electrical,Medium
+D00181,2026-11-20T08:00:00,Shower waterproofing failed flood test in plant room at roof plant room,Waterproofing,High
+D00182,2026-11-20T08:00:00,"Dripping tap in ensuite at grid line D/3, found during walkthrough",Plumbing,Low
+D00183,2026-11-20T08:00:00,"Missing head flashing above window at basement carpark B3, reported by site manager, engineer to review...",Waterproofing,Medium
+D00184,2026-11-20T08:00:00,"Pipe joint weeping under sink in kitchen at lift core, no immediate risk.",Plumbing,Low
+D00185,2026-11-20T08:00:00,EV CHARGER ISOLATOR NOT LABELLED AT STAIRWELL D!!,Electrical,Medium
+D00186,2026-11-20T08:00:00,"Near miss: excavator swung load over workers at grid line G/3, subbie notified, workers present in the area.",Plant & Equipment,Critical
+D00187,2026-11-20T08:00:00,Rooftop solar rail fixings penetrate membrane at level 6 south wing.,Waterproofing,High
+D00188,2026-11-20T08:00:00,Charger bollard damaged by vehicle at basement carpark B2 - urgent?,Electrical,Medium
+D00189,2026-11-20T08:00:00,installer on roof w/o harness fitting pv panels at basement carpark b1...,Working at Height,Critical
+D00190,2026-11-20T08:00:00,Battery storage unit overheating at grid line B/5,Electrical,Critical
+D00191,2026-11-20T08:00:00,"pipe joint weeping under sink in laundry at roof plant room, workers present in the area",Plumbing,High
+D00192,2026-11-20T08:00:00,Battery storage unit overheating at stairwell A,Electrical,Critical
+D00193,2026-11-20T08:00:00,Heat pump condensate draiinng onto deck at lvl 2 south wing,Plumbing,Medium
+D00194,2026-11-20T08:00:00,benchtop chipped in laundry at roof plant room,Finishes,Low
+D00195,2026-11-20T08:00:00,installer on roof without harenss fitting pv panels at basement carpark b3,Working at Height,Critical
+D00196,2026-11-20T08:00:00,PV array string cable unsupported on roof at roof plant room,Electrical,High
+D00197,2026-11-20T08:00:00,ROOFTOP SOLAR RAIL FIXINGS PENETRATE MEMBRANE AT BASEMENT CARPARK B2,Waterproofing,High
+D00198,2026-11-20T08:00:00,heat pump condensate draining onto deck at basement carpark b2.,Plumbing,Medium
+D00199,2026-11-20T08:00:00,charger bollard damaged by vehicle at lift core,Electrical,Medium
+D00200,2026-11-20T08:00:00,ev charger isolator not labelled at lvl 8 south wing,Electrical,Medium
+D00201,2026-11-20T08:00:00,EV charger isolator not labelled at lift core,Electrical,Medium
+D00202,2026-11-20T08:00:00,Charger bollard damaegd by vehicle at roof plant room!!,Electrical,Medium
+D00203,2026-11-20T08:00:00,"GUARD REMOVED FROM DROP SAW AT STAIRWELL C, PHOTO ATTACHED, PAINTER WAITING TO FINISH AREA",Plant & Equipment,High
+D00204,2026-11-20T08:00:00,"gap between skirting and folor in lobby at roof plant room, client noticed during inspection",Finishes,Low
+D00205,2026-11-20T08:00:00,SOLAR INVERTER FAULT LIGHT ON AT GRID LINE E/4.,Electrical,Medium
+D00206,2026-11-20T08:00:00,"Scaffold tag out of date at unit 609, client noticed during inspection, please advise - urgent?",Working at Height,Medium
+D00207,2026-11-20T08:00:00,SOLAR INVERTER FAULT LIGHT ON AT STAIRWELL A,Electrical,Medium
+D00208,2026-11-20T08:00:00,Solar ivnerter fault light on at grid line H/2...,Electrical,Medium
+D00209,2026-11-20T08:00:00,solar invreter fault light on at roof plant room,Electrical,Medium
+D00210,2026-11-20T08:00:00,CHARGER BOLLARD DAMAGED BY VEHICLE AT ROOF PLANT ROOM,Electrical,Medium
+D00211,2026-11-20T08:00:00,battery storage unit overheating at unit 1001,Electrical,Critical
+D00212,2026-11-20T08:00:00,"Plasterboard joint visible under lighting at basement carpark B3, crane booked for thursday",Finishes,Low
+D00213,2026-11-20T08:00:00,PV array string cable unsupported on roof at basement carpark B2!!,Electrical,High
+D00214,2026-11-20T08:00:00,Door not closing properly in lobby at grid line F/4,Finishes,Low
+D00215,2026-11-20T08:00:00,"Damp patch on plasterboard at stairwell A, moisture reading 23%, electrician on site this afternoon...",Waterproofing,Medium
+D00216,2026-11-20T08:00:00,installer on roof witohut harness fitting pv panels at roof plant room - urgent?,Working at Height,Critical
+D00217,2026-11-20T08:00:00,Charger bollard daamged by vehicle at roof plant room,Electrical,Medium
+D00218,2026-11-20T08:00:00,Gap between skirting and floor in laundry at unit 722!!,Finishes,Low
+D00219,2026-11-20T08:00:00,charger bollard damaged by vehicle at basement carpark b1,Electrical,Medium
+D00220,2026-11-20T08:00:00,Installer on roof without harness fitting PV panles at basement carpark B3!!,Working at Height,Critical
+D00221,2026-11-20T08:00:00,"TEMPORARY POWER LEAD LIYNG IN WATER AT LEVEL 4 SOUTH WING, SUBBIE NOTIFIED, PLEASE ADVISE!!",Electrical,Critical
+D00222,2026-11-20T08:00:00,charger bollard damaged by vehicle at roof plant room,Electrical,Medium
+D00223,2026-11-20T08:00:00,PV array string cable unsupported on roof at roof plant room - urgent?,Electrical,High
+D00224,2026-11-20T08:00:00,"Floor tile cracked in plant room at roof plant room, photo attached",Finishes,Low
+D00225,2026-11-20T08:00:00,Heat pump condensate draining onto deck at stairwell D,Plumbing,Medium
+D00226,2026-11-20T08:00:00,"SHEAR WALL DEFLECTING VISIBLY AT UNIT 1109, PROPS REMOVED EARLY",Structural,Critical
+D00227,2026-11-20T08:00:00,ev charger isolator not lableled at unit 1013!!,Electrical,Medium
+D00228,2026-11-20T08:00:00,ev charger isolator not labelled at stairwell a,Electrical,Medium
+D00229,2026-11-20T08:00:00,SOLAR INVERTER FAULT LIGHT ON AT LEVEL 12 WEST WING!!,Electrical,Medium
+D00230,2026-11-20T08:00:00,"cover plate missing from power outlet at grid line f/7, workers present in the area, found during walkthrough",Electrical,High
+D00231,2026-11-20T08:00:00,installer on roof without harness fitting pv panels at grid line c/6!!,Working at Height,Critical
+D00232,2026-11-20T08:00:00,Mobile crane parked on unstable ground at roof plant room,Plant & Equipment,High
+D00233,2026-11-20T08:00:00,"floor tile cracked in ensuite at unit 816, area already cordoned off.",Finishes,Low
+D00234,2026-11-20T08:00:00,ev charger isolator not labelled at basement carpark b1,Electrical,Medium
+D00235,2026-11-20T08:00:00,solar inverter fault light on at unit 328!!,Electrical,Medium
+D00236,2026-11-20T08:00:00,installer on roof without harness fitting pv panels at basement carpark b1,Working at Height,Critical
+D00237,2026-11-20T08:00:00,Battery storage unit overheating at roof plant room,Electrical,Critical
+D00238,2026-11-20T08:00:00,"door not closing properly in bathroom at lift core, photo attached!!",Finishes,Low
+D00239,2026-11-20T08:00:00,"Active leak through ceiling at lift core, water dripping onto floor, reported by site manager",Waterproofing,High
+D00240,2026-11-20T08:00:00,EV charger isolator not labeleld at basement carpark B3 - urgent?,Electrical,Medium
+D00241,2026-11-20T08:00:00,Plasterboard joint visible under lighting at roof plant room,Finishes,Low
+D00242,2026-11-20T08:00:00,"pipe joint weeping under sink in lobby at unit 1026, photo attachde, no immediate risk - urgent?",Plumbing,Low
+D00243,2026-11-20T08:00:00,"Silicone bead uneven around bath in laundry at roof plant room, pls advise - urgent?",Finishes,Low
+D00244,2026-11-20T08:00:00,CHARGER BOLLARD DAMAGED BY VEHICLE AT GRID LINE B/6,Electrical,Medium
+D00245,2026-11-20T08:00:00,"sprinkler head painted over at unit 517, client noticed during inspection, contractor rectifying today",Fire Safety,Low
+D00246,2026-11-20T08:00:00,"Membrane lap not sealed at lvl 8 west wing, contr rectifying today, pls advise",Waterproofing,Low
+D00247,2026-11-20T08:00:00,EV charger isolator not labelled at lvl 4 east wing.,Electrical,Medium
+D00248,2026-11-20T08:00:00,PV array string cable unsupported on roof at lift core,Electrical,High
+D00249,2026-11-20T08:00:00,solar inverter fault light on at grid line b/6,Electrical,Medium
+D00250,2026-11-20T08:00:00,HEAT PUMP CONDENSATE DRAINING ONTO DECK AT GRID LINE F/9...,Plumbing,Medium
+D00251,2026-11-20T08:00:00,"Benchotp chipped in laundry at roof plant room, photo attached - urgent?",Finishes,Medium
+D00252,2026-11-20T08:00:00,installer on roof w/o harness fitting pv panels at lift core,Working at Height,Critical
+D00253,2026-11-20T08:00:00,"concrete pump reversing alarm not working at basement carpark b1, found during walkthrough, photo attached",Plant & Equipment,Medium
+D00254,2026-11-20T08:00:00,Installer on roof without harness fitting PV panels at lift core,Working at Height,Critical
+D00255,2026-11-20T08:00:00,PV array string cable unsupported on roof at grid line D/2...,Electrical,High
+D00256,2026-11-20T08:00:00,near miss: telehandler swung load over workers at lift core,Plant & Equipment,Critical
+D00257,2026-11-20T08:00:00,cladding cavity has no drainage gap at unit 425...,Waterproofing,Medium
+D00258,2026-11-20T08:00:00,"burst pipe flooding corridor at roof plant room, found during walkthrough",Plumbing,Critical
+D00259,2026-11-20T08:00:00,"silicone bead uneven aorund bath in bathroom at stairwell d, injury reported, first aid given, fire engineer visiting tomorrow",Finishes,High
+D00260,2026-11-20T08:00:00,solar inverter fault light on at roof plant room,Electrical,Medium
+D00261,2026-11-20T08:00:00,Solar inverter fault light on at basement carpark B1!!,Electrical,Medium
+D00262,2026-11-20T08:00:00,"Floor waste bolcked & backing up at basement carpark B2, client noticed during inspection - urgent?",Plumbing,High
+D00263,2026-11-20T08:00:00,INSTALLER ON ROOF WITHOUT HARNESS FITTING PV PANELS AT LIFT CORE.,Working at Height,Critical
+D00264,2026-11-20T08:00:00,PV array string cable unsupported on roof at level 6 west wing,Electrical,High
+D00265,2026-11-20T08:00:00,"Rebar exposed on beam at unit 501, cover concrete spalled.",Structural,High
+D00266,2026-11-20T08:00:00,"exposed live conductors in switchboard at basement carpark b1, rptd by site manager",Electrical,Critical
+D00267,2026-11-20T08:00:00,Heat pump condensate draining onto deck at stairwell C,Plumbing,Medium
+D00268,2026-11-20T08:00:00,"Floor tile cracked in lobby at grid line B/4, area already cordoned off...",Finishes,Low
+D00269,2026-11-20T08:00:00,Dripping tap in plant room at lift core,Plumbing,Low
+D00270,2026-11-20T08:00:00,EV charger isolator not lableled at roof plant room - urgent?,Electrical,Medium
+D00271,2026-11-20T08:00:00,Installer on roof w/o harness fitting PV panels at roof plant room - urgent?,Working at Height,Critical
+D00272,2026-11-20T08:00:00,Rooftop solar rail fixings penetrate membrane at level 12 east wing,Waterproofing,High
+D00273,2026-11-20T08:00:00,"paint scuffed on wall in bedroom at level 10 south wing, public footpath directly below, photo attached",Finishes,Medium
+D00274,2026-11-20T08:00:00,heat pump condensate draining onto deck at roof plant room,Plumbing,Medium
+D00275,2026-11-20T08:00:00,"fire door propped open with a wedge at stairwell b, client noticed during inspection",Fire Safety,High
+D00276,2026-11-20T08:00:00,"ladder not secured or tied off at lift core, pls advise",Working at Height,Medium
+D00277,2026-11-20T08:00:00,rooftop solar rail fixings penetrate membrane at lift core.,Waterproofing,High
+D00278,2026-11-20T08:00:00,installer on roof w/o harness fitting pv panels at stairwell c!!,Working at Height,Critical
+D00279,2026-11-20T08:00:00,EV charger isolator not labelled at lift core...,Electrical,Medium
+D00280,2026-11-20T08:00:00,Charger bollard damaged by veihcle at lift core...,Electrical,Medium
+D00281,2026-11-20T08:00:00,Rooftop solar rail fixings penetrate membrane at lift core...,Waterproofing,High
+D00282,2026-11-20T08:00:00,PV array string cable unsupported on roof at basement carpark B3,Electrical,High
+D00283,2026-11-20T08:00:00,"pipe lagging missing in ceiling space at lift core, pls advise",Plumbing,Low
+D00284,2026-11-20T08:00:00,Sloar inverter fault light on at lift core,Electrical,Medium
+D00285,2026-11-20T08:00:00,water tracking down wall into electrical riser at unit 526,Waterproofing,Critical
+D00286,2026-11-20T08:00:00,Heat pump condensate draining onto deck at roof plant room...,Plumbing,Medium
+D00287,2026-11-20T08:00:00,Installer on roof w/o harness fitting PV panels at lvl 11 east wing,Working at Height,Critical
+D00288,2026-11-20T08:00:00,ev charger isolator not labelled at grid line d/1,Electrical,Medium
+D00289,2026-11-20T08:00:00,"near miss: telehandler swung load over workers at unit 908, subbie notified, contractor rectifying today",Plant & Equipment,High
+D00290,2026-11-20T08:00:00,Installer on roof w/o harness fitting PV panels at stairwell C,Working at Height,Critical
+D00291,2026-11-20T08:00:00,"Core hole drilled through shear wall at unit 908 w/o engineer approval, plumber to check",Structural,High
+D00292,2026-11-20T08:00:00,Scissor lift reversing alarm not working at basement carpark B1,Plant & Equipment,Medium
+D00293,2026-11-20T08:00:00,Charger bollard damaged by vehicle at basement carpark B1...,Electrical,Medium
+D00294,2026-11-20T08:00:00,Solar inverter fault light on at stairwell C...,Electrical,Medium
+D00295,2026-11-20T08:00:00,Paint scuffed on wall in lobby at level 11 west wing - urgent?,Finishes,Low
+D00296,2026-11-20T08:00:00,Solar inverter fault light on at unit 102,Electrical,Medium
+D00297,2026-11-20T08:00:00,Heat pump condensate draining onto deck at grid line B/5,Plumbing,Medium
+D00298,2026-11-20T08:00:00,ev charger isolator not labelled at lift core.,Electrical,Medium
+D00299,2026-11-20T08:00:00,ROOFTOP SOLAR RAIL FIXINGS PENETRATE MEMBRANE AT UNIT 114.,Waterproofing,High
+D00300,2026-11-20T08:00:00,Battery storage unit overheating at grid line H/3,Electrical,Critical
+D00301,2026-11-20T08:00:00,Charger bollard damaged by vehicle at basement carpark B3,Electrical,Medium
+D00302,2026-11-20T08:00:00,"rcd not tripping on test at lvl 12 west wing, found during walkthrough!!",Electrical,High
+D00303,2026-11-20T08:00:00,"crapet lifting at seam in kitchen at grid line d/4, pohto attached, found during walkthrough",Finishes,Medium
+D00304,2026-11-20T08:00:00,"excavator reversing alarm not working at unit 1012, fire engiener visiting tomorrow!!",Plant & Equipment,Medium
+D00305,2026-11-20T08:00:00,pv array string cable unsupported on roof at lvl 12 west wing - urgent?,Electrical,High
+D00306,2026-11-20T08:00:00,battery storage unit overheating at unit 226...,Electrical,Critical
+D00307,2026-11-20T08:00:00,heat pump condensate draining onto deck at grid line a/3.,Plumbing,Medium
+D00308,2026-11-20T08:00:00,CHARGER BOLLARD DAMAGED BY VEHICLE AT GRID LINE A/4,Electrical,Medium
+D00309,2026-11-20T08:00:00,"extension lead w/ damaged insulation at unit 101, rptd by site manager",Electrical,High
+D00310,2026-11-20T08:00:00,charger bollard damaged by vehicle at roof plant room,Electrical,Medium
+D00311,2026-11-20T08:00:00,water ponding on roof membrane at grid line c/2 after rain,Waterproofing,Medium
+D00312,2026-11-20T08:00:00,Battery storage unit overheating at basement carpark B1,Electrical,Critical
+D00313,2026-11-20T08:00:00,INSTALLER ON ROOF W/O HARNESS FITTING PV PANELS AT STAIRWELL B,Working at Height,Critical
+D00314,2026-11-20T08:00:00,Installer on roof without harness fitting PV panels at stairwell C.,Working at Height,Critical
+D00315,2026-11-20T08:00:00,PV array string cable unsupported on roof at basement carpark B2 - urgent?,Electrical,High
+D00316,2026-11-20T08:00:00,"floor waste blocked and backing up at level 8 north wing, pls advise",Plumbing,High
+D00317,2026-11-20T08:00:00,EV charger isolator not labelled at lift core,Electrical,Medium
+D00318,2026-11-20T08:00:00,EV charger isolator not labelled at unit 1001,Electrical,Medium
+D00319,2026-11-20T08:00:00,installer on roof w/o harness fitting pv panels at stairwell a - urgent?,Working at Height,Critical
+D00320,2026-11-20T08:00:00,"paint scuffed on wall in lobby at roof plant room, injury reported, first aid given, reported by site manager",Finishes,High
+D00321,2026-11-20T08:00:00,EV charger isolator not labelled at level 3 south wing,Electrical,Medium
+D00322,2026-11-20T08:00:00,"Paint scuffed on wall in laundry at grid line C/3, plumber to check",Finishes,Low
+D00323,2026-11-20T08:00:00,"temporary power lead lying in water at unit 928, pls advise.",Electrical,Critical
+D00324,2026-11-20T08:00:00,pv array string cable unsupported on roof at roof plant room,Electrical,High
+D00325,2026-11-20T08:00:00,"Damp patch on plasterboard at level 6 south wing, moisture reading 2%, please advise...",Waterproofing,Medium
+D00326,2026-11-20T08:00:00,heat pump condensate draining onto deck at level 2 east wing!!,Plumbing,Medium
+D00327,2026-11-20T08:00:00,PV array string cable unsupported on roof at unit 701 - urgent?,Electrical,High
+D00328,2026-11-20T08:00:00,Heat pump condensate draining onto deck at stairwell A,Plumbing,Medium
+D00329,2026-11-20T08:00:00,fire alarm zone isolated while hot works underway at lift core,Fire Safety,Critical
+D00330,2026-11-20T08:00:00,installer on roof w/o harness fitting pv panels at unit 625.,Working at Height,Critical
+D00331,2026-11-20T08:00:00,"Membrane lap not sealed at level 5 north wing, public footpath directly bleow - urgent?",Waterproofing,Medium
+D00332,2026-11-20T08:00:00,"extension lead w/ damaged insulation at grid line d/5, repeat issue, reported last week as well, client noticed during inspection",Electrical,Critical
+D00333,2026-11-20T08:00:00,Charger bollard damaged by vehicle at grid line G/4,Electrical,Medium
+D00334,2026-11-20T08:00:00,installer on roof without harness fitting pv panels at grid line f/9...,Working at Height,Critical
+D00335,2026-11-20T08:00:00,"membrane lap not sealed at basement carpark b2, reproted by site manaegr - urgent?",Waterproofing,Medium
+D00336,2026-11-20T08:00:00,"dripping tap in corridor at roof plant room, injury reported, first aid given, client noticed during inspection",Plumbing,High
+D00337,2026-11-20T08:00:00,"Burst pipe flooding lobby at grid line E/6, no immediate risk, found during walkthrough",Plumbing,High
+D00338,2026-11-20T08:00:00,"temporary power lead lying in water at lift core, subbie notified...",Electrical,Critical
+D00339,2026-11-20T08:00:00,Battery storage unit overheating at stairwell C...,Electrical,Critical
+D00340,2026-11-20T08:00:00,rooftop solar rail fixings penetrate membrane at roof plant room,Waterproofing,High
+D00341,2026-11-20T08:00:00,heat pump condensate draining onto deck at level 12 west wing,Plumbing,Medium
+D00342,2026-11-20T08:00:00,heat pump condensate draining onto deck at lift core...,Plumbing,Medium
+D00343,2026-11-20T08:00:00,Floor tile cracked in ensuite at grid line G/7...,Finishes,Low
+D00344,2026-11-20T08:00:00,battery storage unit overheating at stairwell d,Electrical,Critical
+D00345,2026-11-20T08:00:00,Dripping tap in corridor at unit 314!!,Plumbing,Low
+D00346,2026-11-20T08:00:00,EV charger isolator not labelled at basement carpark B1 - urgent?,Electrical,Medium
+D00347,2026-11-20T08:00:00,rooftop solar rail fixnigs penetrate membrane at grid line c/3,Waterproofing,High
+D00348,2026-11-20T08:00:00,EV charger isolator not labelled at lift core,Electrical,Medium
+D00349,2026-11-20T08:00:00,Solar inverter fault light on at grid line D/8,Electrical,Medium
+D00350,2026-11-20T08:00:00,"paint scuffed on wall in ensuite at stairwell c, subbie notified, photo attached, fire engineer visiting tomorrow",Finishes,Low
+D00351,2026-11-20T08:00:00,"shower waterproofing failed flood test in ensuite at basement carpark b1, client noticed during inspection.",Waterproofing,High
+D00352,2026-11-20T08:00:00,"CLADDING CAVITY HAS NO DRAINAGE GAP AT STAIRWELL A, PUBLIC FOOTPATH DIRECTLY BELOW, FOUND DURING WALKTHROUGH.",Waterproofing,Medium
+D00353,2026-11-20T08:00:00,"Water ponding on roof membrane at lift core after rain, public fooptath directly below!!",Waterproofing,High
+D00354,2026-11-20T08:00:00,charger bollard damaged by vehicle at unit 1217,Electrical,Medium
+D00355,2026-11-20T08:00:00,installer on roof w/o harness fitting pv panels at basement carpark b1.,Working at Height,Critical
+D00356,2026-11-20T08:00:00,"Worker fell from step ladder at roof plant room, pls advise",Working at Height,Critical
+D00357,2026-11-20T08:00:00,rooftop solar rail fixings penetrate membrane at stairwell d,Waterproofing,High
+D00358,2026-11-20T08:00:00,pv array string cable unsupported on roof at unit 514.,Electrical,High
+D00359,2026-11-20T08:00:00,PV array string cable unsupported on roof at unit 226,Electrical,High
+D00360,2026-11-20T08:00:00,battery storage unit overheating at lveel 7 east wing,Electrical,Critical
+D00361,2026-11-20T08:00:00,"Calbe tray overloaded & sagging at basement carpark B3, pls advise.",Electrical,Medium
+D00362,2026-11-20T08:00:00,PV array string cable unsupported on roof at lift core,Electrical,High
+D00363,2026-11-20T08:00:00,Rooftop solar rail fixings penetrate membrane at stariwell A - urgent?,Waterproofing,High
+D00364,2026-11-20T08:00:00,"Gas smell near meter at unit 914, please advise.",Plumbing,Critical
+D00365,2026-11-20T08:00:00,"carpet lifting at seam in plant room at stairwell b, photo attached",Finishes,Medium
+D00366,2026-11-20T08:00:00,battery storage unit overheating at stairwell b,Electrical,Critical
+D00367,2026-11-20T08:00:00,sloar inverter fault light on at stairwell d - urgent?,Electrical,Medium
+D00368,2026-11-20T08:00:00,heat pump condensate draining onto deck at stairwell d.,Plumbing,Medium
+D00369,2026-11-20T08:00:00,battery storage unit overheating at grid line e/4!!,Electrical,Critical
+D00370,2026-11-20T08:00:00,Solar inverter fault light on at basement carpark B3,Electrical,Medium
+D00371,2026-11-20T08:00:00,solar inverter fault light on at basement carpark b1,Electrical,Medium
+D00372,2026-11-20T08:00:00,"expsoed live conductors in switchboard at lift core, found during walkthrough, workers present in the area!!",Electrical,Critical
+D00373,2026-11-20T08:00:00,"No hot water to ensuite at roof plant room, injury reported, first aid given",Plumbing,Critical
+D00374,2026-11-20T08:00:00,"Paint sucffed on wall in kitchen at unit 601, clinet noticed during inspection, subbie notified",Finishes,Low
+D00375,2026-11-20T08:00:00,Battery storage unit overheating at grid line B/7,Electrical,Critical
+D00376,2026-11-20T08:00:00,"pipe lagging missing in ceiling space at basement carpark b2, photo attached, found during walkthrough",Plumbing,Low
+D00377,2026-11-20T08:00:00,"edge protection missing on slab edge at stairwell c, subbie notified - urgent?",Working at Height,Critical
+D00378,2026-11-20T08:00:00,Fire door propped open with a wedge at basement carprak B1,Fire Safety,High
+D00379,2026-11-20T08:00:00,"SCAFFOLD TAG OUT OF DATE AT GRID LINE C/6, FOUND DURING WALKTHROUGH, PLEASE ADVISE - urgent?",Working at Height,Medium
+D00380,2026-11-20T08:00:00,"Door not closing properly in kitchen at lift core, rptd by site manager, subbie notified - urgent?",Finishes,Low
+D00381,2026-11-20T08:00:00,Installer on roof without harness fitting PV panels at lift core,Working at Height,Critical
+D00382,2026-11-20T08:00:00,battery storage unit overheating at unit 1229,Electrical,Critical
+D00383,2026-11-20T08:00:00,"Ladder not secured or tied off at grid line C/1, found during walkthrough",Working at Height,Medium
+D00384,2026-11-20T08:00:00,Battery storage unit overheating at stairwell D,Electrical,Critical
+D00385,2026-11-20T08:00:00,"RCD not tripping on test at unit 1103, injury reported, first aid given, workers present in the area!!",Electrical,High
+D00386,2026-11-20T08:00:00,Door not closing proprely in plant room at lift core.,Finishes,Low
+D00387,2026-11-20T08:00:00,Scaffold tag out of date at lift core...,Working at Height,Medium
+D00388,2026-11-20T08:00:00,Solar inverter fault light on at roof plant room...,Electrical,Medium
+D00389,2026-11-20T08:00:00,EV charger isoaltor not labelled at stairwell A...,Electrical,Medium
+D00390,2026-11-20T08:00:00,"Plasterboard joint visible under lighting at grid line A/3, please advise",Finishes,Low
+D00391,2026-11-20T08:00:00,"active leak through ceiling at lift core, water dripping onto floor, subbie notified, contr rectifying today",Waterproofing,Medium
+D00392,2026-11-20T08:00:00,PV array string cable unsupported on roof at stairwell B,Electrical,High
+D00393,2026-11-20T08:00:00,"water ponding on roof membrane at grid line g/9 after rain, subbie notified",Waterproofing,Medium
+D00394,2026-11-20T08:00:00,heat pump condensate draining onto deck at stairwell b,Plumbing,Medium
+D00395,2026-11-20T08:00:00,PV array string cable unsupported on roof at unit 1215,Electrical,High
+D00396,2026-11-20T08:00:00,pv array string cable unsupported on roof at lvl 12 north wing...,Electrical,High
+D00397,2026-11-20T08:00:00,"no hot water to laundry at unit 1117, worekrs present in the area",Plumbing,High
+D00398,2026-11-20T08:00:00,Heat pump condensate draining onto deck at roof plant room - urgent?,Plumbing,Medium
+D00399,2026-11-20T08:00:00,pv array string cable unsupported on roof at basement carpark b3!!,Electrical,High

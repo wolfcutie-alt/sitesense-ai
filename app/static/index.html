@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SiteSense AI</title>
+<style>
+  :root {
+    --bg: #f5f4ef; --panel: #ffffff; --ink: #1d2327; --muted: #63707a; --line: #e3e1d9;
+    --accent: #e8a317; --accent-ink: #3b2a00; --ok: #2f7d4f; --warn: #c26a12; --bad: #b3261e; --info: #2c5d8a;
+    --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--ink); }
+  header { background: var(--ink); color: #fff; padding: 18px 32px; display: flex; align-items: center; gap: 16px; }
+  .logo { width: 34px; height: 34px; border-radius: 8px; background: repeating-linear-gradient(135deg, var(--accent) 0 8px, #1d2327 8px 14px); }
+  header h1 { font-size: 19px; margin: 0; letter-spacing: .2px; }
+  header p { margin: 0; color: #b9c2c8; font-size: 13px; }
+  #health { margin-left: auto; font-size: 12px; color: #b9c2c8; font-family: var(--mono); }
+  nav { display: flex; gap: 4px; padding: 0 32px; background: var(--ink); }
+  nav button { background: none; border: 0; color: #b9c2c8; padding: 10px 16px; font: inherit; cursor: pointer; border-bottom: 3px solid transparent; }
+  nav button.active { color: #fff; border-color: var(--accent); }
+  main { max-width: 1180px; margin: 24px auto; padding: 0 24px; }
+  .tab { display: none; } .tab.active { display: block; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
+  .card h2 { font-size: 15px; margin: 0 0 12px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); }
+  textarea, input[type=text] { width: 100%; font: inherit; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: #fcfcfa; resize: vertical; }
+  textarea:focus, input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+  .btn { background: var(--accent); color: var(--accent-ink); border: 0; padding: 10px 18px; border-radius: 8px; font-weight: 600; cursor: pointer; font: inherit; font-weight: 600; }
+  .btn.secondary { background: #ecebe4; color: var(--ink); }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .chip { font-size: 12px; background: #f0efe8; border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; cursor: pointer; }
+  .chip:hover { border-color: var(--accent); }
+  .big { font-size: 24px; font-weight: 700; margin: 0; }
+  .sev { display: inline-block; padding: 3px 12px; border-radius: 6px; font-weight: 700; color: #fff; }
+  .sev.Low { background: var(--ok); } .sev.Medium { background: var(--info); } .sev.High { background: var(--warn); } .sev.Critical { background: var(--bad); }
+  .route { margin-top: 14px; padding: 12px 14px; border-radius: 8px; font-size: 14px; }
+  .route.auto_assign { background: #e7f3ec; color: #1f5636; } .route.human_review { background: #fbeee0; color: #7a3d06; }
+  .bar { display: grid; grid-template-columns: 140px 1fr 48px; gap: 8px; align-items: center; font-size: 13px; margin: 4px 0; }
+  .bar .track { background: #efeee8; height: 10px; border-radius: 5px; overflow: hidden; }
+  .bar .fill { height: 100%; background: var(--info); }
+  .bar .fill.top { background: var(--accent); }
+  .muted { color: var(--muted); font-size: 13px; }
+  .terms span { display: inline-block; background: #fff4d6; border: 1px solid #f1d58a; border-radius: 4px; padding: 1px 6px; margin: 2px; font-family: var(--mono); font-size: 12px; }
+  .answer { font-size: 16px; line-height: 1.6; white-space: pre-wrap; }
+  .src { border-left: 3px solid var(--accent); padding: 8px 12px; margin: 10px 0; background: #fbfaf6; font-size: 13px; }
+  .src b { display: block; margin-bottom: 4px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+  .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  .kpi .v { font-size: 26px; font-weight: 700; } .kpi .l { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; }
+  .status { font-weight: 700; padding: 2px 10px; border-radius: 6px; color: #fff; }
+  .status.OK { background: var(--ok); } .status.ALERT { background: var(--bad); }
+  pre { font-family: var(--mono); font-size: 12px; background: #fbfaf6; padding: 10px; border-radius: 8px; overflow: auto; }
+  .pill { font-size: 11px; font-family: var(--mono); background: #ecebe4; padding: 2px 8px; border-radius: 999px; }
+  @media (max-width: 860px) { .grid, .kpis { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo" aria-hidden="true"></div>
+  <div><h1>SiteSense AI</h1><p>Construction defect &amp; safety report intelligence</p></div>
+  <div id="health">connecting…</div>
+</header>
+<nav>
+  <button class="active" data-tab="triage">Report triage</button>
+  <button data-tab="ask">Ask the site manual</button>
+  <button data-tab="monitor">Model health &amp; drift</button>
+</nav>
+<main>
+  <!-- TRIAGE -->
+  <section id="triage" class="tab active">
+    <div class="grid">
+      <div class="card">
+        <h2>New site report</h2>
+        <textarea id="report" rows="5" placeholder="Describe what you observed and where…">exposed live conductors in switchboard at lvl 4 east wing, workers present in the area</textarea>
+        <div class="row"><button class="btn" id="triageBtn">Triage report</button><span class="muted">Ctrl+Enter</span></div>
+        <div class="chips" id="examples"></div>
+      </div>
+      <div class="card" id="triageOut"><h2>Result</h2><p class="muted">Submit a report to see the category, severity, explanation and routing decision.</p></div>
+    </div>
+  </section>
+
+  <!-- ASK -->
+  <section id="ask" class="tab">
+    <div class="grid">
+      <div class="card">
+        <h2>Question</h2>
+        <input type="text" id="question" value="The RCD didn't trip when I tested it - what now?">
+        <div class="row"><button class="btn" id="askBtn">Ask</button></div>
+        <div class="chips" id="qexamples"></div>
+        <p class="muted" style="margin-top:16px">Answers come only from the site manual, with citations. Off-topic questions are refused rather than guessed. Uses Claude when API credentials are configured, otherwise a local Ollama model if one is running, otherwise an extractive answerer.</p>
+      </div>
+      <div class="card" id="askOut"><h2>Answer</h2><p class="muted">Ask a question about site procedures.</p></div>
+    </div>
+  </section>
+
+  <!-- MONITOR -->
+  <section id="monitor" class="tab">
+    <div class="kpis" id="kpis"></div>
+    <div class="grid">
+      <div class="card"><h2>Offline evaluation (held-out future window)</h2><div id="offline"></div></div>
+      <div class="card">
+        <h2>Drift monitor</h2>
+        <p class="muted">Labels arrive late in production, so drift is detected from label-free signals: prediction-distribution PSI, out-of-vocabulary rate and confidence.</p>
+        <div class="row">
+          <button class="btn secondary" id="driftOk">Score next month's reports</button>
+          <button class="btn" id="driftBad">Score a new solar / EV project</button>
+        </div>
+        <div id="driftOut" style="margin-top:14px"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:20px"><h2>Live traffic (this session)</h2><div id="live"></div></div>
+  </section>
+</main>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pct = (v) => (v * 100).toFixed(1) + '%';
+
+async function api(path, body) {
+  const r = await fetch(path, body ? {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)} : {});
+  if (!r.ok) throw new Error((await r.json()).detail || r.statusText);
+  return r.json();
+}
+
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('nav button, .tab').forEach(e => e.classList.remove('active'));
+  b.classList.add('active'); $('#' + b.dataset.tab).classList.add('active');
+  if (b.dataset.tab === 'monitor') loadMetrics();
+});
+
+const EXAMPLES = [
+  'worker fell from step ladder at unit 804, first aid given',
+  'paint scuffed on wall in bedroom at unit 312',
+  'water tracking down wall into electrical riser at basement B2',
+  'fire door propped open with a wedge at stairwell C',
+  'crane lift carried out in high winds at grid line D/4',
+  'pls check - cracking near the column lvl 6, getting wider??',
+  'battery storage unit overheating in garage at unit 101',
+];
+const QUESTIONS = [
+  'How long should a bathroom flood test run?',
+  'A worker has fallen from height - what are the steps?',
+  'Water is getting into the switchroom',
+  'At what wind speed do crane lifts stop?',
+  'Can I wedge a fire door open?',
+  'What is the capital of France?',
+];
+EXAMPLES.forEach(t => { const c = document.createElement('span'); c.className = 'chip'; c.textContent = t; c.onclick = () => { $('#report').value = t; triage(); }; $('#examples').append(c); });
+QUESTIONS.forEach(t => { const c = document.createElement('span'); c.className = 'chip'; c.textContent = t; c.onclick = () => { $('#question').value = t; ask(); }; $('#qexamples').append(c); });
+
+function bars(probs, top) {
+  return Object.entries(probs).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k, v]) =>
+    `<div class="bar"><span>${esc(k)}</span><div class="track"><div class="fill ${k === top ? 'top' : ''}" style="width:${v * 100}%"></div></div><span>${pct(v)}</span></div>`).join('');
+}
+
+async function triage() {
+  const text = $('#report').value.trim(); if (!text) return;
+  $('#triageOut').innerHTML = '<h2>Result</h2><p class="muted">Scoring…</p>';
+  try {
+    const r = await api('/triage', {text});
+    $('#triageOut').innerHTML = `
+      <h2>Result <span class="pill">${r.latency_ms} ms · v${esc(r.model_version)}</span></h2>
+      <p class="big">${esc(r.category)} <span class="sev ${r.severity}">${r.severity}</span></p>
+      <p class="muted">Category confidence ${pct(r.category_confidence)}</p>
+      <div class="route ${r.route}"><b>${r.route === 'auto_assign' ? '✓ Auto-assigned to ' + esc(r.category) + ' trade' : '⚑ Sent to human review'}</b>
+        ${r.route_reasons.length ? '<br>' + r.route_reasons.map(esc).join('<br>') : ''}</div>
+      <h2 style="margin-top:18px">Why</h2>
+      <div class="terms">${r.explanation.length ? r.explanation.map(e => `<span title="weight ${e.weight}">${esc(e.term)}</span>`).join('') : '<span class="muted">no strong terms</span>'}</div>
+      <h2 style="margin-top:18px">Category probabilities</h2>${bars(r.category_probabilities, r.category)}
+      <h2 style="margin-top:18px">Severity probabilities</h2>${bars(r.severity_probabilities, r.severity)}
+      ${r.input_flags.length ? `<p class="muted">Input flags: ${r.input_flags.map(esc).join(', ')}</p>` : ''}`;
+  } catch (e) { $('#triageOut').innerHTML = `<h2>Error</h2><p>${esc(e.message)}</p>`; }
+}
+
+async function ask() {
+  const question = $('#question').value.trim(); if (!question) return;
+  $('#askOut').innerHTML = '<h2>Answer</h2><p class="muted">Retrieving…</p>';
+  try {
+    const r = await api('/ask', {question});
+    const answer = esc(r.answer).replace(/\[S(\d+)\]/g, '<sup><b>[S$1]</b></sup>');
+    $('#askOut').innerHTML = `
+      <h2>Answer <span class="pill">${esc(r.backend || r.mode)}</span> <span class="pill">${r.latency_ms} ms</span>
+      ${r.grounding !== null ? `<span class="pill">grounding ${pct(r.grounding)}</span>` : ''}</h2>
+      <div class="answer">${answer}</div>
+      ${r.flags.length ? `<p class="muted">Flags: ${r.flags.map(esc).join(', ')}</p>` : ''}
+      <h2 style="margin-top:18px">${r.mode === 'abstain' ? 'Closest (rejected) sources' : 'Sources'}</h2>
+      ${r.sources.map((s, i) => `<div class="src"><b>[S${i + 1}] ${esc(s.source)}</b>${esc(s.text.slice(0, 260))}…
+        <div class="muted">rrf ${s.score} · bm25 ${s.bm25} · dense ${s.dense}</div></div>`).join('')}`;
+  } catch (e) { $('#askOut').innerHTML = `<h2>Error</h2><p>${esc(e.message)}</p>`; }
+}
+
+async function loadMetrics() {
+  const m = await api('/metrics'); const o = m.offline, t = o.test, L = m.live;
+  $('#kpis').innerHTML = [
+    ['Category macro-F1', t.category.macro_f1.toFixed(3)],
+    ['Critical recall', pct(t.severity.critical_tuned_plus_rules.recall)],
+    ['Auto-triaged', pct(t.routing.auto_assign_rate) + ' @ ' + pct(t.routing.auto_assign_category_accuracy)],
+    ['Latency / report', o.latency_ms_per_report_cpu + ' ms'],
+  ].map(([l, v]) => `<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
+  const sel = Object.entries(o.model_selection_val_macro_f1).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v.toFixed(3)}</td></tr>`).join('');
+  const ret = Object.entries(o.retrieval).map(([k, v]) => `<tr><td>${k}</td><td>${v['recall@1']}</td><td>${v['recall@3']}</td><td>${v['mrr@10']}</td></tr>`).join('');
+  const s = t.severity;
+  $('#offline').innerHTML = `
+    <table><tr><th>Model (validation)</th><th>Macro-F1</th></tr>${sel}</table>
+    <h2 style="margin-top:16px">Severity – Critical class</h2>
+    <table><tr><th>Decision rule</th><th>Recall</th><th>Precision</th></tr>
+      <tr><td>argmax</td><td>${s.critical_argmax.recall}</td><td>${s.critical_argmax.precision}</td></tr>
+      <tr><td>tuned threshold (${s.critical_threshold})</td><td>${s.critical_tuned_threshold.recall}</td><td>${s.critical_tuned_threshold.precision}</td></tr>
+      <tr><td>+ safety rules</td><td>${s.critical_tuned_plus_rules.recall}</td><td>${s.critical_tuned_plus_rules.precision}</td></tr></table>
+    <p class="muted">Calibration error (ECE): ${t.category.ece}</p>
+    <h2 style="margin-top:16px">Retrieval (35 labelled questions)</h2>
+    <table><tr><th>Retriever</th><th>R@1</th><th>R@3</th><th>MRR</th></tr>${ret}</table>
+    <p class="muted">RAG: off-topic abstention ${pct(o.rag.off_topic_abstain_rate)}, citation hit-rate ${pct(o.rag.citation_hit_rate)}</p>`;
+  $('#live').innerHTML = `<table>
+    <tr><th>Requests</th><th>Triage</th><th>Ask</th><th>p50 latency</th><th>p95 latency</th><th>Human-review rate</th><th>Feedback</th></tr>
+    <tr><td>${L.requests}</td><td>${L.triage_requests}</td><td>${L.ask_requests}</td><td>${L.latency_p50_ms ?? '–'} ms</td><td>${L.latency_p95_ms ?? '–'} ms</td>
+    <td>${L.human_review_rate === null ? '–' : pct(L.human_review_rate)}</td><td>${L.feedback_count}</td></tr></table>
+    <pre>${esc(JSON.stringify({severity: L.severity_counts, category: L.category_counts, answer_modes: L.answer_modes}, null, 1))}</pre>`;
+}
+
+async function drift(batch) {
+  $('#driftOut').innerHTML = '<p class="muted">Scoring batch…</p>';
+  const d = await api('/drift/simulate?batch=' + batch);
+  $('#driftOut').innerHTML = `
+    <p><span class="status ${d.status}">${d.status}</span> &nbsp;${d.n} reports</p>
+    <table><tr><th>Signal</th><th>Batch</th><th>Reference</th></tr>
+      <tr><td>Prediction PSI</td><td>${d.category_psi}</td><td>alert &gt; 0.2</td></tr>
+      <tr><td>Out-of-vocabulary rate</td><td>${pct(d.oov_rate)}</td><td>${pct(d.baseline_oov_rate)}</td></tr>
+      <tr><td>Mean confidence</td><td>${d.mean_confidence}</td><td>${d.baseline_mean_confidence}</td></tr></table>
+    ${d.alerts.length ? '<ul>' + d.alerts.map(a => `<li>${esc(a)}</li>`).join('') + '</ul><p class="muted">Action: sample these reports for labelling, add to training data, retrain, and compare against the current model before promoting.</p>' : '<p class="muted">No drift detected – model is operating within its training distribution.</p>'}`;
+}
+
+$('#triageBtn').onclick = triage; $('#askBtn').onclick = ask;
+$('#report').addEventListener('keydown', e => { if (e.key === 'Enter' && e.ctrlKey) triage(); });
+$('#question').addEventListener('keydown', e => { if (e.key === 'Enter') ask(); });
+$('#driftOk').onclick = () => drift('heldout'); $('#driftBad').onclick = () => drift('new_project');
+api('/health').then(h => $('#health').textContent = `${h.model} · v${h.version} · LLM ${h.llm_backend || 'off'}`).catch(() => $('#health').textContent = 'API offline');
+</script>
+</body>
+</html>

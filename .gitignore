@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.pytest_cache/
+artifacts/requests.jsonl
+artifacts/feedback.jsonl
+artifacts/*.joblib
+.claude/settings.local.json

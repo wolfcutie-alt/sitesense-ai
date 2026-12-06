@@ -1,0 +1,20 @@
+{
+  "n_reports": 4000,
+  "category_counts": {
+    "Structural": 344,
+    "Waterproofing": 548,
+    "Electrical": 505,
+    "Plumbing": 471,
+    "Fire Safety": 397,
+    "Working at Height": 497,
+    "Plant & Equipment": 331,
+    "Finishes": 907
+  },
+  "severity_counts": {
+    "Low": 1139,
+    "Medium": 1197,
+    "High": 943,
+    "Critical": 721
+  },
+  "n_drift": 400
+}
