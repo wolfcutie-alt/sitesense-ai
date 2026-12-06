@@ -5,3 +5,4 @@ artifacts/requests.jsonl
 artifacts/feedback.jsonl
 artifacts/*.joblib
 .claude/settings.local.json
+data/vision/

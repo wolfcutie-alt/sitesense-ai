@@ -92,7 +92,10 @@ class RequestLog:
             recs = list(self.records)
         triage = [r for r in recs if r["endpoint"] == "triage"]
         asks = [r for r in recs if r["endpoint"] == "ask"]
-        lat = [r["latency_ms"] for r in recs]
+        photos = [r for r in recs if r["endpoint"] == "photo"]
+        # Photo requests are ~100x heavier than text requests, so their latency is reported separately
+        lat = [r["latency_ms"] for r in recs if r["endpoint"] != "photo"]
+        photo_lat = [r["latency_ms"] for r in photos]
         return {
             "requests": len(recs),
             "triage_requests": len(triage),
@@ -105,4 +108,12 @@ class RequestLog:
             "category_counts": dict(Counter(r["category"] for r in triage)),
             "answer_modes": dict(Counter(r["mode"] for r in asks)),
             "feedback_count": sum(r["endpoint"] == "feedback" for r in recs),
+            "photo_requests": len(photos),
+            "photo_latency_p50_ms": round(float(np.percentile(photo_lat, 50)), 2) if photo_lat else None,
+            "photo_latency_p95_ms": round(float(np.percentile(photo_lat, 95)), 2) if photo_lat else None,
+            "photo_crack_rate": round(float(np.mean([r["crack_detected"] for r in photos])), 3) if photos else None,
+            "photo_human_review_rate": round(float(np.mean([r["route"] == "human_review" for r in photos])), 3)
+            if photos else None,
+            # Rising share of unfamiliar photos = visual drift (new site, new camera, new material)
+            "photo_ood_rate": round(float(np.mean([r["ood"] for r in photos])), 3) if photos else None,
         }

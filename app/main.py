@@ -11,13 +11,13 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 import joblib
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from sitesense import __version__
-from sitesense.config import ARTIFACT_DIR, DRIFT_CSV, SEVERITIES
+from sitesense.config import ARTIFACT_DIR, DRIFT_CSV, SEVERITIES, VISION_ARTIFACT_DIR
 from sitesense.guardrails import check_input
 from sitesense.monitoring import DriftMonitor, RequestLog
 from sitesense.rag import Answerer
@@ -37,6 +37,11 @@ def load_artifacts() -> None:
     state["metrics"] = json.loads((ARTIFACT_DIR / "metrics.json").read_text())
     state["log"] = RequestLog(ARTIFACT_DIR / "requests.jsonl")
     state["recent_texts"] = []
+    state["vision"], state["vision_metrics"] = None, None
+    if (VISION_ARTIFACT_DIR / "crack_detector.onnx").exists():   # optional: text features work without it
+        from sitesense.vision import CrackDetector
+        state["vision"] = CrackDetector(VISION_ARTIFACT_DIR)
+        state["vision_metrics"] = json.loads((VISION_ARTIFACT_DIR / "vision_metrics.json").read_text())
 
 
 @asynccontextmanager
@@ -80,7 +85,8 @@ def health():
     m = state["model"]
     return {"status": "ok", "version": __version__, "model": m.model_name,
             "critical_threshold": m.critical_threshold, "trained_at": m.meta.get("trained_at"),
-            "llm_enabled": state["answerer"]._llm_available, "llm_backend": state["answerer"].backend_label}
+            "llm_enabled": state["answerer"]._llm_available, "llm_backend": state["answerer"].backend_label,
+            "vision_model": state["vision"].cfg.model_name if state["vision"] else None}
 
 
 @app.post("/triage")
@@ -109,6 +115,47 @@ def triage_batch(body: BatchIn):
                           "severity": r["severity"], "confidence": r["category_confidence"], "route": r["route"]})
     state["recent_texts"] = (state["recent_texts"] + texts)[-1000:]
     return {"results": results, "latency_ms": round(latency, 2)}
+
+
+async def _score_photo(photo: UploadFile) -> dict:
+    """Read an upload with a hard size cap, score it, log it. The photo itself is never stored."""
+    from sitesense.vision import MAX_UPLOAD_BYTES, PhotoRejected
+
+    if state["vision"] is None:
+        raise HTTPException(503, "Photo model not available - run: python -m sitesense.vision_train")
+    t = time.perf_counter()
+    data = await photo.read(MAX_UPLOAD_BYTES + 1)
+    try:
+        result = state["vision"].predict_bytes(data)
+    except PhotoRejected as e:
+        raise HTTPException(422, str(e)) from e
+    latency = (time.perf_counter() - t) * 1000
+    result["latency_ms"] = round(latency, 2)
+    state["log"].add({"endpoint": "photo", "latency_ms": latency, "crack_detected": result["crack_detected"],
+                      "crack_probability": result["crack_probability"], "route": result["route"],
+                      "ood": result["ood_distance"] > state["vision"].cfg.ood_threshold})
+    return result
+
+
+@app.post("/inspect/photo")
+async def inspect_photo(photo: UploadFile = File(..., description="JPEG, PNG or WEBP, max 10 MB")):
+    """Crack detection on one site photo. Large photos are scored tile by tile."""
+    return await _score_photo(photo)
+
+
+@app.post("/triage/with-photo")
+async def triage_with_photo(text: str = Form(..., min_length=3, max_length=5000),
+                            photo: UploadFile = File(...)):
+    """Text triage plus photo evidence. Disagreement between the two sends the report to a person."""
+    result = triage(TriageIn(text=text))
+    photo_result = await _score_photo(photo)
+    reasons = list(result["route_reasons"])
+    reasons += [f"Photo: {r}" for r in photo_result["route_reasons"]]
+    if photo_result["crack_detected"] and result["category"] != "Structural":
+        reasons.append(f"Photo shows a likely crack but the text was triaged as {result['category']}")
+    result.update({"photo": photo_result, "route_reasons": reasons,
+                   "route": "human_review" if reasons else "auto_assign"})
+    return result
 
 
 @app.post("/ask")
@@ -142,7 +189,8 @@ def metrics():
             "offline": {"test": offline["test"], "retrieval": offline["retrieval"], "rag": offline["rag"],
                         "latency_ms_per_report_cpu": offline["latency_ms_per_report_cpu"],
                         "model_selection_val_macro_f1": offline["model_selection_val_macro_f1"],
-                        "trained_at": offline["trained_at"]}}
+                        "trained_at": offline["trained_at"]},
+            "vision": state["vision_metrics"]}
 
 
 @app.get("/drift")

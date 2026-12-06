@@ -57,6 +57,11 @@
   .status.OK { background: var(--ok); } .status.ALERT { background: var(--bad); }
   pre { font-family: var(--mono); font-size: 12px; background: #fbfaf6; padding: 10px; border-radius: 8px; overflow: auto; }
   .pill { font-size: 11px; font-family: var(--mono); background: #ecebe4; padding: 2px 8px; border-radius: 999px; }
+  .photo-wrap { position: relative; display: inline-block; max-width: 100%; }
+  .photo-wrap img { max-width: 100%; max-height: 420px; display: block; border-radius: 8px; }
+  .photo-wrap .tile { position: absolute; border: 1px solid rgba(255,255,255,.35); }
+  .photo-wrap .tile.hot { border: 3px solid var(--bad); background: rgba(179,38,30,.18); }
+  .photo-wrap .tile.warm { border: 2px dashed var(--warn); }
   @media (max-width: 860px) { .grid, .kpis { grid-template-columns: 1fr; } }
 </style>
 </head>
@@ -68,6 +73,7 @@
 </header>
 <nav>
   <button class="active" data-tab="triage">Report triage</button>
+  <button data-tab="photo">Photo inspection</button>
   <button data-tab="ask">Ask the site manual</button>
   <button data-tab="monitor">Model health &amp; drift</button>
 </nav>
@@ -82,6 +88,24 @@
         <div class="chips" id="examples"></div>
       </div>
       <div class="card" id="triageOut"><h2>Result</h2><p class="muted">Submit a report to see the category, severity, explanation and routing decision.</p></div>
+    </div>
+  </section>
+
+  <!-- PHOTO -->
+  <section id="photo" class="tab">
+    <div class="grid">
+      <div class="card">
+        <h2>Site photo</h2>
+        <input type="file" id="photoFile" accept="image/jpeg,image/png,image/webp">
+        <p class="muted">Or try a sample:</p>
+        <div class="chips" id="photoSamples"></div>
+        <h2 style="margin-top:18px">Report text (optional)</h2>
+        <textarea id="photoText" rows="2" placeholder="Add the report text to triage text and photo together"></textarea>
+        <div class="row"><button class="btn" id="photoBtn">Inspect photo</button></div>
+        <div id="photoPreview" style="margin-top:16px"></div>
+        <p class="muted" style="margin-top:16px">A MobileNetV3 crack detector served with ONNX Runtime on CPU. Large photos are scored tile by tile at the training scale; tiles that fire are outlined. Uncertain or unfamiliar photos go to a person. Photos are not stored.</p>
+      </div>
+      <div class="card" id="photoOut"><h2>Result</h2><p class="muted">Choose a photo of a concrete surface.</p></div>
     </div>
   </section>
 
@@ -217,12 +241,23 @@ async function loadMetrics() {
     <p class="muted">Calibration error (ECE): ${t.category.ece}</p>
     <h2 style="margin-top:16px">Retrieval (35 labelled questions)</h2>
     <table><tr><th>Retriever</th><th>R@1</th><th>R@3</th><th>MRR</th></tr>${ret}</table>
-    <p class="muted">RAG: off-topic abstention ${pct(o.rag.off_topic_abstain_rate)}, citation hit-rate ${pct(o.rag.citation_hit_rate)}</p>`;
+    <p class="muted">RAG: off-topic abstention ${pct(o.rag.off_topic_abstain_rate)}, citation hit-rate ${pct(o.rag.citation_hit_rate)}</p>
+    ${m.vision ? visionTable(m.vision) : ''}`;
   $('#live').innerHTML = `<table>
     <tr><th>Requests</th><th>Triage</th><th>Ask</th><th>p50 latency</th><th>p95 latency</th><th>Human-review rate</th><th>Feedback</th></tr>
     <tr><td>${L.requests}</td><td>${L.triage_requests}</td><td>${L.ask_requests}</td><td>${L.latency_p50_ms ?? '–'} ms</td><td>${L.latency_p95_ms ?? '–'} ms</td>
     <td>${L.human_review_rate === null ? '–' : pct(L.human_review_rate)}</td><td>${L.feedback_count}</td></tr></table>
+    ${L.photo_requests ? `<p class="muted">Photos: ${L.photo_requests} · p95 ${L.photo_latency_p95_ms} ms · crack rate ${pct(L.photo_crack_rate)} · human review ${pct(L.photo_human_review_rate)} · unfamiliar ${pct(L.photo_ood_rate)}</p>` : ''}
     <pre>${esc(JSON.stringify({severity: L.severity_counts, category: L.category_counts, answer_modes: L.answer_modes}, null, 1))}</pre>`;
+}
+
+function visionTable(v) {
+  window.CRACK_T = v.thresholds.crack_threshold;
+  const row = (name, r) => `<tr><td>${name}</td><td>${r.auc.toFixed(4)}</td><td>${r.recall.toFixed(3)}</td><td>${r.precision.toFixed(3)}</td></tr>`;
+  return `<h2 style="margin-top:16px">Photo crack detector (${esc(v.selected)})</h2>
+    <table><tr><th>Set</th><th>AUC</th><th>Recall</th><th>Precision</th></tr>
+    ${row('Test (same source)', v.test)}${row('Different dataset', v.domain_shift)}${row('Wide photo, tiled', v.wide_photo_mosaic.tiled)}${row('Wide photo, naive resize', v.wide_photo_mosaic.naive_downscale)}</table>
+    <p class="muted">ONNX ${v.onnx_size_mb} MB · p95 ${v.latency.single_patch_227px.p95_ms} ms per patch, ${v.latency.phone_photo_4032x3024.p95_ms} ms per 12 MP photo</p>`;
 }
 
 async function drift(batch) {
@@ -237,11 +272,62 @@ async function drift(batch) {
     ${d.alerts.length ? '<ul>' + d.alerts.map(a => `<li>${esc(a)}</li>`).join('') + '</ul><p class="muted">Action: sample these reports for labelling, add to training data, retrain, and compare against the current model before promoting.</p>' : '<p class="muted">No drift detected – model is operating within its training distribution.</p>'}`;
 }
 
+
+const PHOTO_SAMPLES = [
+  ['Crack, close-up', '/static/samples/crack.jpg'],
+  ['Clean concrete', '/static/samples/clear.jpg'],
+  ['Wide photo, one crack', '/static/samples/wide_one_crack.jpg'],
+  ['Not concrete', '/static/samples/not_concrete.png'],
+];
+let photoBlob = null, photoName = null;
+function setPhoto(blob, name) {
+  photoBlob = blob; photoName = name;
+  $('#photoPreview').innerHTML = `<div class="photo-wrap" id="photoWrap"><img src="${URL.createObjectURL(blob)}" alt="selected photo"></div>`;
+}
+PHOTO_SAMPLES.forEach(([label, url]) => { const c = document.createElement('span'); c.className = 'chip'; c.textContent = label;
+  c.onclick = async () => { setPhoto(await (await fetch(url)).blob(), url.split('/').pop()); inspectPhoto(); }; $('#photoSamples').append(c); });
+$('#photoFile').onchange = (e) => { if (e.target.files[0]) setPhoto(e.target.files[0], e.target.files[0].name); };
+
+function drawTiles(r) {
+  const wrap = $('#photoWrap'); if (!wrap) return;
+  wrap.querySelectorAll('.tile').forEach(t => t.remove());
+  const img = wrap.querySelector('img'), [W, H] = r.image_size;
+  const sx = img.clientWidth / W, sy = img.clientHeight / H;
+  r.tiles.forEach(t => { const [x0, y0, x1, y1] = t.box, d = document.createElement('div');
+    d.className = 'tile' + (t.crack_probability >= r.crack_threshold ? ' hot' : t.crack_probability >= 0.2 ? ' warm' : '');
+    d.title = pct(t.crack_probability);
+    Object.assign(d.style, {left: x0 * sx + 'px', top: y0 * sy + 'px', width: (x1 - x0) * sx + 'px', height: (y1 - y0) * sy + 'px'});
+    wrap.append(d); });
+}
+
+async function inspectPhoto() {
+  if (!photoBlob) return;
+  $('#photoOut').innerHTML = '<h2>Result</h2><p class="muted">Scoring…</p>';
+  const form = new FormData(); form.append('photo', photoBlob, photoName);
+  const text = $('#photoText').value.trim();
+  if (text) form.append('text', text);
+  try {
+    const resp = await fetch(text ? '/triage/with-photo' : '/inspect/photo', {method: 'POST', body: form});
+    const body = await resp.json(); if (!resp.ok) throw new Error(body.detail || resp.statusText);
+    const r = text ? body.photo : body, route = body.route, reasons = body.route_reasons;
+    r.crack_threshold = window.CRACK_T || 0.5;
+    $('#photoOut').innerHTML = `
+      <h2>Result <span class="pill">${r.latency_ms} ms</span> <span class="pill">${esc(r.model)}</span></h2>
+      <p class="big">${r.crack_detected ? 'Likely crack' : 'No crack found'} <span class="pill">${pct(r.crack_probability)}</span></p>
+      <p class="muted">Confidence ${r.confidence} · ${r.tiles.length ? r.tiles.length + ' tiles scored' : 'scored as one tile'} · familiarity distance ${r.ood_distance}</p>
+      ${text ? `<p>Text triage: <b>${esc(body.category)}</b> <span class="sev ${body.severity}">${body.severity}</span></p>` : ''}
+      <div class="route ${route}"><b>${route === 'auto_assign' ? '✓ Auto-assigned' + (r.suggested_category && !text ? ' to ' + esc(r.suggested_category) : '') : '⚑ Sent to human review'}</b>
+        ${reasons.length ? '<br>' + reasons.map(esc).join('<br>') : ''}</div>`;
+    drawTiles(r);
+  } catch (e) { $('#photoOut').innerHTML = `<h2>Error</h2><p>${esc(e.message)}</p>`; }
+}
+$('#photoBtn').onclick = inspectPhoto;
 $('#triageBtn').onclick = triage; $('#askBtn').onclick = ask;
 $('#report').addEventListener('keydown', e => { if (e.key === 'Enter' && e.ctrlKey) triage(); });
 $('#question').addEventListener('keydown', e => { if (e.key === 'Enter') ask(); });
 $('#driftOk').onclick = () => drift('heldout'); $('#driftBad').onclick = () => drift('new_project');
-api('/health').then(h => $('#health').textContent = `${h.model} · v${h.version} · LLM ${h.llm_backend || 'off'}`).catch(() => $('#health').textContent = 'API offline');
+api('/metrics').then(m => { if (m.vision) window.CRACK_T = m.vision.thresholds.crack_threshold; }).catch(() => {});
+api('/health').then(h => $('#health').textContent = `${h.model} · v${h.version} · LLM ${h.llm_backend || 'off'}${h.vision_model ? ' · vision on' : ''}`).catch(() => $('#health').textContent = 'API offline');
 </script>
 </body>
 </html>
