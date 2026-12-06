@@ -13,9 +13,9 @@ On a mid-size construction project, site staff log **hundreds of defect and safe
 They type them on phones, in a hurry, using shorthand. For example: *"pls check - cracking near the column lvl 6, getting wider??"*.
 Today a site manager reads each one and decides:
 
-1. **What is it?** (structural, electrical, waterproofingâ€¦) â†’ which trade fixes it
-2. **How serious is it?** (Low â†’ Critical) â†’ how fast it must be dealt with
-3. **What does our procedure say?** â†’ the answer is somewhere in a 100-page site manual
+1. **What is it?** (structural, electrical, waterproofing…) → which trade fixes it
+2. **How serious is it?** (Low → Critical) → how fast it must be dealt with
+3. **What does our procedure say?** → the answer is somewhere in a 100-page site manual
 
 This step is slow. It is also inconsistent: reports wait in a queue, and **a Critical hazard in a pile of paint scuffs can be missed**.
 SiteSense automates the routine reports and escalates the dangerous or uncertain ones to a person.
@@ -24,28 +24,28 @@ SiteSense automates the routine reports and escalates the dangerous or uncertain
 
 | Capability | How | Result on held-out data |
 |---|---|---|
-| **Category triage** (8 trades) | TF-IDF word + char n-grams â†’ logistic regression (chosen against 3 baselines) | **0.963 macro-F1**, 96.2% accuracy, ECE 0.026 (well calibrated) |
-| **Severity triage** (Low/Med/High/Critical) | Same features; **Critical threshold tuned for recall** + deterministic safety-rule floor | **Critical recall 0.90 â†’ 0.96**, 0 Critical reports triaged below High |
+| **Category triage** (8 trades) | TF-IDF word + char n-grams → logistic regression (chosen against 3 baselines) | **0.963 macro-F1**, 96.2% accuracy, ECE 0.026 (well calibrated) |
+| **Severity triage** (Low/Med/High/Critical) | Same features; **Critical threshold tuned for recall** + deterministic safety-rule floor | **Critical recall 0.90 → 0.96**, 0 Critical reports triaged below High |
 | **Human-in-the-loop routing** | Auto-assign only if confident and not Critical; otherwise human review | **81% of reports auto-assigned at 95.9% accuracy** |
-| **Explainability** | Per-prediction term contributions (tf-idf Ã— class weight) | Shown in UI for every report |
-| **Site-manual Q&A (RAG)** | Structure-aware chunking â†’ BM25 + LSA embeddings â†’ Reciprocal Rank Fusion â†’ Claude (or extractive fallback) with citations | Recall@3 0.97, **100% abstention on off-topic questions** |
+| **Explainability** | Per-prediction term contributions (tf-idf × class weight) | Shown in UI for every report |
+| **Site-manual Q&A (RAG)** | Structure-aware chunking → BM25 + LSA embeddings → Reciprocal Rank Fusion → Claude, local Ollama model, or extractive fallback, with citations | Recall@3 0.97, **100% abstention on off-topic questions** |
 | **Guardrails** | PII redaction, prompt-injection screening, input limits, "answer only from sources" | Injected prompts are never sent to the LLM |
-| **Drift monitoring** | Label-free: prediction PSI, out-of-vocabulary rate, confidence drop | Catches a new project type where accuracy fell **96% â†’ 65%**, without any labels |
+| **Drift monitoring** | Label-free: prediction PSI, out-of-vocabulary rate, confidence drop | Catches a new project type where accuracy fell **96% → 65%**, without any labels |
 | **MLOps** | Chronological splits, model card, CI quality gate, Docker, feedback loop, request logging | Trains + evaluates in ~7 s on a laptop CPU |
 
 ## Architecture
 
 ```
-                â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ FastAPI (app/main.py) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
- site report â”€â”€â–¶â”‚ guardrails â”€â–¶ TriageModel â”€â–¶ safety rules â”€â–¶ router â”€â”€â–¶ auto-assign / human   â”‚â”€â”€â–¶ JSONL request log
-                â”‚   (PII,        (category +     (never          (confidence,                     â”‚      â”‚
-                â”‚  injection)    severity,        under-triage)   Critical)                      â”‚      â–¼
-                â”‚                explanation)                                                    â”‚  /metrics  /drift
- question â”€â”€â”€â”€â”€â–¶â”‚ guardrails â”€â–¶ HybridRetriever (BM25 âŠ• LSA, RRF) â”€â–¶ abstain? â”€â–¶ Claude â”‚ extractive â”‚
-                â”‚                                                         grounding score, citationsâ”‚
- reviewer â”€â”€â”€â”€â”€â–¶â”‚ /feedback â”€â–¶ feedback.jsonl â”€â–¶ next retrain                                      â”‚
-                â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
- offline: data/generate_data.py â”€â–¶ sitesense/train.py (select, tune, evaluate) â”€â–¶ artifacts/ â”€â–¶ quality_gate (CI)
+                ┌──────────────────────────── FastAPI (app/main.py) ─────────────────────────────┐
+ site report ──▶│ guardrails ─▶ TriageModel ─▶ safety rules ─▶ router ──▶ auto-assign / human   │──▶ JSONL request log
+                │   (PII,        (category +     (never          (confidence,                     │      │
+                │  injection)    severity,        under-triage)   Critical)                      │      ▼
+                │                explanation)                                                    │  /metrics  /drift
+ question ─────▶│ guardrails ─▶ HybridRetriever (BM25 ⊕ LSA, RRF) ─▶ abstain? ─▶ Claude │ extractive │
+                │                                                         grounding score, citations│
+ reviewer ─────▶│ /feedback ─▶ feedback.jsonl ─▶ next retrain                                      │
+                └─────────────────────────────────────────────────────────────────────────────────┘
+ offline: data/generate_data.py ─▶ sitesense/train.py (select, tune, evaluate) ─▶ artifacts/ ─▶ quality_gate (CI)
 ```
 
 ## Quick start (Windows)
@@ -91,13 +91,13 @@ after that, answers take about 3 s.
 ```
 data/generate_data.py      realistic synthetic site reports (typos, shorthand, label noise, imbalance, drift batch)
 data/knowledge_base/       7 site-standard documents the assistant answers from
-data/qa_eval.json          35 labelled questions â†’ relevant section (retrieval eval set)
+data/qa_eval.json          35 labelled questions → relevant section (retrieval eval set)
 sitesense/triage.py        features, candidate models, threshold tuning, safety rules, routing, explanations
 sitesense/retrieval.py     chunking, BM25 (from scratch), LSA embedder, RRF fusion, retrieval metrics
 sitesense/rag.py           grounded answering: Claude / extractive, abstention, grounding score
 sitesense/guardrails.py    PII redaction, prompt-injection detection
 sitesense/monitoring.py    PSI, OOV drift, request log + live metrics
-sitesense/train.py         end-to-end training & evaluation â†’ artifacts/metrics.json, MODEL_CARD.md
+sitesense/train.py         end-to-end training & evaluation → artifacts/metrics.json, MODEL_CARD.md
 sitesense/quality_gate.py  blocks a release that regresses on business metrics
 app/main.py, app/static/   REST API + dashboard
 tests/                     unit + API tests (no paid API calls)
@@ -108,14 +108,14 @@ INTERVIEW_GUIDE.md         how to present this project + interview Q&A
 
 1. **Chronological train/val/test split.** Random splits leak future vocabulary into training and overstate accuracy. Training on the past and testing on the future matches how the model is used in production.
 2. **Linear model over a transformer, on purpose.** The best linear model is within noise of the others (val macro-F1 0.975). It runs in about 4 ms on CPU, retrains in seconds and explains every prediction. The ~4% label noise caps how accurate any model can be on this data, so a bigger model would mostly learn to fit the noise.
-3. **Character n-grams.** Site reports contain typos ("EXPOSDE LIVE CONDUCTRS") and shorthand ("lvl", "subbie"). Char 3â€“5-grams make the model robust to both, and a test checks this.
+3. **Character n-grams.** Site reports contain typos ("EXPOSDE LIVE CONDUCTRS") and shorthand ("lvl", "subbie"). Char 3–5-grams make the model robust to both, and a test checks this.
 4. **Optimise the metric the business cares about.** Missing a Critical hazard costs far more than a false alarm. The Critical threshold is tuned on validation data to reach 95% recall. Test recall rose from 0.90 to 0.96 while precision fell from 0.93 to 0.90.
 5. **Defence in depth.** Deterministic safety rules (falls, live conductors, gas) act as a severity *floor* on top of the model. ML is probabilistic, and some errors are unacceptable.
 6. **Human-in-the-loop by design.** Critical, low-confidence or rule-triggered reports go to a person. Reviewer corrections are logged through `/feedback` as new training labels.
 7. **Hybrid retrieval with RRF.** BM25 handles exact terms (e.g. "RCD", "4:1", "SSM-02"). Embeddings handle paraphrase. RRF fuses the two rankings without score normalisation.
 8. **RAG that knows when to stay silent.** If retrieval is weak, it abstains instead of guessing (100% on off-topic questions). Answers must cite sources, and a grounding score is reported for each answer.
 9. **Label-free drift detection.** Production labels arrive late. On a solar/EV project batch, PSI = 0.41, OOV rose from 1.1% to 21.4% and confidence fell from 0.95 to 0.63. Accuracy on that batch had dropped to 65%.
-10. **CI quality gate.** A model is only released if macro-F1 â‰¥ 0.90, Critical recall â‰¥ 0.95, auto-assign accuracy â‰¥ 0.93, retrieval R@3 â‰¥ 0.90, off-topic abstention = 100% and latency â‰¤ 25 ms.
+10. **CI quality gate.** A model is only released if macro-F1 ≥ 0.90, Critical recall ≥ 0.95, auto-assign accuracy ≥ 0.93, retrieval R@3 ≥ 0.90, off-topic abstention = 100% and latency ≤ 25 ms.
 
 ## Error analysis: one worked example
 
