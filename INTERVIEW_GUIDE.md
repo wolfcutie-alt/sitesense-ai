@@ -19,7 +19,19 @@ below gives you the why. Practise the demo script out loud twice before the inte
 | Retrieval | 35 labelled Qs: Recall@1 0.91, **Recall@3 0.97**, MRR 0.94 |
 | RAG | 100% off-topic abstention, 97% citation hit-rate |
 | Drift | new project: PSI **0.41**, OOV **1.1% → 21.4%**, confidence 0.95 → 0.63, real accuracy **96% → 65%** |
-| Tests | 31 passing; CI quality gate on 6 metrics |
+| Tests | 44 passing; CI quality gate on 13 metrics |
+
+**Photo crack detector**
+
+| Metric | Value |
+|---|---|
+| Data | Özgenel 2019 concrete crack patches (CC BY 4.0): 24k / 8k / 8k; plus 800 photos from a second source, test only |
+| Model | ImageNet-pretrained MobileNetV3-Small, frozen; logistic-regression head on 576-d features; 3.7 MB ONNX |
+| Selection (corrupted val F1) | frozen backbone **0.992** vs full fine-tune 0.979 (clean val: 0.999 vs 0.999) |
+| Test | **recall 98.8%, precision 99.97%**, 98.9% auto-assigned at 99.9% accuracy; 6 of 4,000 cracks cleared without review |
+| Wide photos (one crack in 16 tiles) | tiled F1 **0.987** vs naive resize 0.781 |
+| Domain shift | AUC 0.999 but recall **71.4%**; 50 labelled photos to re-tune the threshold → **97.2%** (worst draw 89.2%) |
+| Latency (CPU) | **~4 ms** per patch, **84 ms p95** per 12 MP phone photo; ONNX vs PyTorch max diff 8e-6 |
 
 ---
 
@@ -41,7 +53,8 @@ below gives you the why. Practise the demo script out loud twice before the inte
 4. **Safety & HITL**: deterministic safety rules set a severity floor, and confidence-based routing sends uncertain reports to a person. A feedback endpoint collects corrections for retraining.
 5. **RAG**: structure-aware chunking, BM25 + embeddings fused with RRF, abstention, citations, guardrails against prompt injection, and an LLM with an offline fallback.
 6. **Production**: FastAPI, Docker, CI quality gate, model card, request logging, drift monitoring.
-7. **Honesty**: the data is synthetic, so I'd re-validate on real logs. Next steps: a re-ranker, active learning and shadow deployment.
+7. **Photos**: a MobileNetV3 crack detector served with ONNX Runtime, tiled for full-size photos, with a domain-shift test and a per-site calibration finding.
+8. **Honesty**: the data is synthetic, so I'd re-validate on real logs. Next steps: a re-ranker, active learning and shadow deployment.
 
 ---
 
@@ -187,6 +200,62 @@ numbers mean something. I also had to resist tuning the retriever on the eval se
 A: Real defect logs are confidential. I treated it as a *simulation of the hard properties* of real data, and I'm explicit that
 the numbers would be lower on real data. What transfers is the system: the evaluation harness, threshold tuning, routing, monitoring and
 quality gate. On real data, the first thing I'd do is label a few hundred reports and rerun the exact same pipeline.
+
+---
+
+## 3b. Computer vision: the photo crack detector
+
+**Interview answer (under 1,000 characters):** see the end of this section.
+
+**Q: Why MobileNetV3-Small?**
+A: The job is binary texture recognition on CPU behind an API, so I wanted a small ImageNet-pretrained backbone. MobileNetV3-Small has
+2.5M parameters, exports to a 3.7 MB ONNX file and runs in about 4 ms per patch on a laptop CPU. A ResNet-50 or ViT would add cost and
+latency for a problem where the backbone's generic texture features already separate the classes.
+
+**Q: Why didn't you fine-tune?**
+A: I did, and compared it. On clean validation both candidates scored about 0.999, which tells you nothing. So I selected on validation
+images under seven phone-photo corruptions (blur, JPEG, dark, bright, low resolution, rotation, noise). The frozen backbone with a
+logistic-regression head scored 0.992 mean F1, the fine-tuned network 0.979. Fine-tuning fitted this dataset's look and lost some of the
+backbone's general robustness. The frozen version also trains in 97 seconds instead of 22 minutes. With real, varied site photos I'd re-run
+the comparison, because fine-tuning usually wins once the data is diverse enough.
+
+**Q: How is it served?**
+A: Exported to ONNX and run with ONNX Runtime inside the existing FastAPI service, so the Docker image has no PyTorch. A CI check
+asserts the ONNX outputs match PyTorch (max difference 8e-6), and the quality gate also checks recall, domain-shift AUC and p95 latency.
+Uploads are checked for size, format and decompression bombs, rotated using EXIF, and stripped of metadata, including GPS. Photos are never stored.
+
+**Q: A site photo is 4,000 pixels wide. The model takes 224. What happens?**
+A: Shrinking the whole photo either makes a hairline crack disappear or makes everything look like texture. On test photos with one
+crack hidden among 16 tiles, naive resizing gave F1 0.78 (lots of false alarms) and tiling gave 0.99. So I cut the photo into a grid near
+the training scale, take the maximum crack score, and return which tiles fired. That gives coarse localisation for free.
+A 12 MP photo takes 84 ms at p95.
+
+**Q: How does it know when not to trust itself?**
+A: Two ways. Scores between a "clear" and a "confident" threshold go to a person. And a Mahalanobis distance on the backbone features,
+computed per tile, flags photos that don't look like the training data. That catches screenshots, flat colours and gradients.
+It doesn't catch pure random noise, and that's documented.
+
+**Q: What was the most important finding?**
+A: Domain shift. On 800 photos from a different source the model still ranks almost perfectly (AUC 0.999), but the threshold I tuned
+on the training source was too strict, so recall dropped to 71%. And the unfamiliar-photo check didn't fire, because the photos still
+look like concrete. The fix isn't retraining: I re-tuned only the threshold on 50 labelled photos from the new source and recall
+came back to 97% on average across 50 random draws (worst draw 89%). So in a real rollout, every new site or camera type needs a
+small calibration step before go-live.
+
+**Q: What are the limitations?**
+A: It's binary. It can't measure crack width or say whether a crack is structural, and the training data is easy, well-lit close-ups.
+Nothing here has seen real site traffic. Next steps would be labelled site photos, a per-site calibration workflow and, with
+width labels, a segmentation model.
+
+**Answer (about 850 characters):**
+
+> I haven't run a vision model with real users yet, but I built one to production standards in SiteSense: it detects cracks in concrete
+> photos attached to defect reports. I used an ImageNet-pretrained MobileNetV3-Small. Clean validation couldn't separate the candidates,
+> so I selected on degraded validation photos, where a frozen backbone with a logistic-regression head beat full fine-tuning. On 8,000
+> test photos it reached 98.8% recall at 99.97% precision. It's exported to ONNX and served with ONNX Runtime in FastAPI, at about 4 ms
+> per patch. Full-size photos are scored in tiles, and uncertain or unfamiliar photos go to a person. Testing on a second dataset showed
+> recall falling to 71%, and re-tuning the threshold on 50 labelled photos brought it back to 97%. I did all of it: data, training,
+> evaluation, serving, monitoring and tests.
 
 ---
 

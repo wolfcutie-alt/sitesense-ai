@@ -227,6 +227,7 @@ def evaluate_detector(det: CrackDetector, images: list[Image.Image], y: np.ndarr
     out["auto_assign_rate"] = round(float(auto.mean()), 4)
     out["auto_assign_accuracy"] = round(float((pred[auto] == y[auto]).mean()), 4) if auto.any() else None
     out["missed_cracks_auto_cleared"] = int(((pred == 0) & (y == 1) & auto).sum())
+    out["positives"] = int(y.sum())
     out["mean_inference_ms"] = round(float(np.mean([r["inference_ms"] for r in res])), 2)
     return out
 
@@ -268,6 +269,28 @@ def make_mosaics(items, n: int, grid: int = 4, rng_seed: int = RANDOM_STATE):
         images.append(m)
         labels.append(label)
     return images, np.array(labels)
+
+
+def recalibration_experiment(p: np.ndarray, y: np.ndarray, current_t: float, k: int = 50, repeats: int = 50) -> dict:
+    """New site, same model: label k photos from it, re-tune only the threshold, test on the rest.
+
+    Threshold = lowest crack score among the labelled sample's cracks (recall 100% on the sample),
+    i.e. the 99%-recall rule with fewer than 100 positives.
+    """
+    rng = np.random.default_rng(RANDOM_STATE)
+    rec, prec = [], []
+    for _ in range(repeats):
+        idx = rng.permutation(len(y))
+        cal, rest = idx[:k], idx[k:]
+        t = float(p[cal][y[cal] == 1].min())
+        s = score(y[rest], p[rest], t)
+        rec.append(s["recall"])
+        prec.append(s["precision"])
+    before = score(y, p, current_t)
+    return {"labelled_photos": k, "repeats": repeats,
+            "before": {"recall": before["recall"], "precision": before["precision"]},
+            "after_mean": {"recall": round(float(np.mean(rec)), 4), "precision": round(float(np.mean(prec)), 4)},
+            "after_worst_recall": round(float(np.min(rec)), 4)}
 
 
 def synthetic_off_domain(n: int = 40) -> list[Image.Image]:
@@ -417,8 +440,11 @@ def main(argv=None) -> dict:
     # 6. Domain shift: a different dataset, never used for training or tuning
     shift_items = load_shift()
     shift = evaluate_detector(det, [im for im, _ in shift_items], np.array([y for _, y in shift_items]))
-    shift["positives"] = int(sum(y for _, y in shift_items))
     log(f"SHIFT {shift}")
+    shift_p = np.array([det.predict_image(im)["crack_probability"] for im, _ in shift_items])
+    shift_y = np.array([y for _, y in shift_items])
+    recal = recalibration_experiment(shift_p, shift_y, det.cfg.crack_threshold)
+    log(f"RECALIBRATION {recal}")
 
     # 7. Wide photos: one crack patch hidden in a 4x4 mosaic; tiled inference vs naive downscale
     mos_imgs, mos_y = make_mosaics(test_items, 300)
@@ -451,7 +477,7 @@ def main(argv=None) -> dict:
         "thresholds": meta["config"],
         "onnx_parity_max_abs_diff": parity,
         "onnx_size_mb": round(onnx_path.stat().st_size / 1e6, 2),
-        "test": test, "robustness": robustness, "domain_shift": shift,
+        "test": test, "robustness": robustness, "domain_shift": shift, "domain_shift_recalibration": recal,
         "wide_photo_mosaic": {"tiled": tiled, "naive_downscale": naive},
         "off_domain": off_domain, "latency": latency,
         "total_seconds": round(time.time() - t0),
@@ -469,6 +495,7 @@ def write_model_card(m: dict) -> None:
                     for k, v in m["robustness"].items())
     t, s, th = m["test"], m["domain_shift"], m["thresholds"]
     mt, mn = m["wide_photo_mosaic"]["tiled"], m["wide_photo_mosaic"]["naive_downscale"]
+    r = m["domain_shift_recalibration"]
     card = f"""# Model Card - SiteSense Photo Crack Detector v{m['version']}
 
 Trained: {m['trained_at']} | Backbone: {m['backbone']} (ImageNet-pretrained) | Selected: `{m['selected']}`
@@ -499,10 +526,16 @@ Clean validation is near-saturated, so the selection metric is mean F1 on valida
 ## Results (exported ONNX model, through the serving code)
 | Set | AUC | Recall | Precision | F1 | Auto-assigned | Auto accuracy | Missed cracks auto-cleared |
 |---|---|---|---|---|---|---|---|
-| Test (same source) | {t['auc']:.4f} | {t['recall']:.3f} | {t['precision']:.3f} | {t['f1']:.3f} | {t['auto_assign_rate']:.1%} | {t['auto_assign_accuracy']:.2%} | {t['missed_cracks_auto_cleared']} / {t['n']} |
-| Domain shift | {s['auc']:.4f} | {s['recall']:.3f} | {s['precision']:.3f} | {s['f1']:.3f} | {s['auto_assign_rate']:.1%} | {s['auto_assign_accuracy']} | {s['missed_cracks_auto_cleared']} / {s['n']} |
-| Wide photo, tiled | {mt['auc']:.4f} | {mt['recall']:.3f} | {mt['precision']:.3f} | {mt['f1']:.3f} | {mt['auto_assign_rate']:.1%} | {mt['auto_assign_accuracy']} | {mt['missed_cracks_auto_cleared']} / {mt['n']} |
+| Test (same source) | {t['auc']:.4f} | {t['recall']:.3f} | {t['precision']:.3f} | {t['f1']:.3f} | {t['auto_assign_rate']:.1%} | {t['auto_assign_accuracy']:.1%} | {t['missed_cracks_auto_cleared']} of {t['positives']} cracks |
+| Domain shift | {s['auc']:.4f} | {s['recall']:.3f} | {s['precision']:.3f} | {s['f1']:.3f} | {s['auto_assign_rate']:.1%} | {s['auto_assign_accuracy']:.1%} | {s['missed_cracks_auto_cleared']} of {s['positives']} cracks |
+| Wide photo, tiled | {mt['auc']:.4f} | {mt['recall']:.3f} | {mt['precision']:.3f} | {mt['f1']:.3f} | {mt['auto_assign_rate']:.1%} | {mt['auto_assign_accuracy']:.1%} | {mt['missed_cracks_auto_cleared']} of {mt['positives']} cracks |
 | Wide photo, naive downscale | {mn['auc']:.4f} | {mn['recall']:.3f} | {mn['precision']:.3f} | {mn['f1']:.3f} | - | - | - |
+
+**Domain shift is the main risk.** On the new source the model still *ranks* photos almost perfectly (AUC above), but the
+threshold tuned on the training source is too strict, so recall falls to {s['recall']:.1%}. Re-tuning only the threshold on
+{r['labelled_photos']} labelled photos from the new source (model unchanged; {r['repeats']} random draws, tested on the other
+{s['n'] - r['labelled_photos']}) restores recall to {r['after_mean']['recall']:.1%} on average (worst draw {r['after_worst_recall']:.1%})
+at {r['after_mean']['precision']:.1%} precision. Each new site or camera type needs this calibration step before go-live.
 
 Test ECE {t['ece']:.4f}. Domain-shift OOD flag rate {s['ood_flag_rate']:.1%}; synthetic non-concrete inputs flagged {m['off_domain']['ood_flag_rate']:.0%}.
 
@@ -513,9 +546,12 @@ Test ECE {t['ece']:.4f}. Domain-shift OOD flag rate {s['ood_flag_rate']:.1%}; sy
 
 ## Latency (CPU, full serving path excluding upload decode)
 - Single 227 px patch: p50 {m['latency']['single_patch_227px']['p50_ms']} ms, p95 {m['latency']['single_patch_227px']['p95_ms']} ms
-- 4032x3024 phone photo (16 tiles): p50 {m['latency']['phone_photo_4032x3024']['p50_ms']} ms, p95 {m['latency']['phone_photo_4032x3024']['p95_ms']} ms
+- 4032x3024 phone photo (12 tiles): p50 {m['latency']['phone_photo_4032x3024']['p50_ms']} ms, p95 {m['latency']['phone_photo_4032x3024']['p95_ms']} ms
 
 ## Limitations & risks
+- A threshold tuned on one photo source does not transfer to another (recall {s['recall']:.1%} on the shift set), and the
+  OOD check flags only {s['ood_flag_rate']:.1%} of those photos, so it will not warn you. Calibrate per site (see above).
+- Pure random noise is not flagged as unfamiliar (it resembles grainy concrete to the backbone).
 - The training set is close-up, well-lit concrete patches and is known to be easy (near-perfect scores are common).
   The domain-shift and corruption results are the better guide to real-world performance, and real site photos must be
   labelled and evaluated before any use.

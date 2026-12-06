@@ -1,11 +1,12 @@
 # SiteSense AI: construction defect & safety report intelligence
 
 > An end-to-end ML system that **triages free-text site reports** (category, severity, routing),
+> **detects cracks in site photos** (MobileNetV3 served with ONNX Runtime),
 > **answers safety questions from the site manual with citations** (hybrid-retrieval RAG), and
 > **monitors itself for drift** in production. It is built to show the whole ML engineering lifecycle,
 > not only a model in a notebook.
 
-![stack](https://img.shields.io/badge/python-3.12-blue) ![tests](https://img.shields.io/badge/tests-31%20passing-brightgreen) ![latency](https://img.shields.io/badge/latency-~4ms%2Freport-orange)
+![stack](https://img.shields.io/badge/python-3.12-blue) ![tests](https://img.shields.io/badge/tests-44%20passing-brightgreen) ![latency](https://img.shields.io/badge/latency-~4ms%2Freport-orange)
 
 ## The real-world problem
 
@@ -30,6 +31,7 @@ SiteSense automates the routine reports and escalates the dangerous or uncertain
 | **Explainability** | Per-prediction term contributions (tf-idf × class weight) | Shown in UI for every report |
 | **Site-manual Q&A (RAG)** | Structure-aware chunking → BM25 + LSA embeddings → Reciprocal Rank Fusion → Claude, local Ollama model, or extractive fallback, with citations | Recall@3 0.97, **100% abstention on off-topic questions** |
 | **Guardrails** | PII redaction, prompt-injection screening, input limits, "answer only from sources" | Injected prompts are never sent to the LLM |
+| **Photo crack detection** | ImageNet-pretrained MobileNetV3-Small, frozen backbone + logistic-regression head (chosen over full fine-tuning on corrupted validation), exported to ONNX, tiled inference for full-size photos | **98.8% recall, 99.97% precision** on 8,000 test photos; ~4 ms per patch, 84 ms p95 per 12 MP photo |
 | **Drift monitoring** | Label-free: prediction PSI, out-of-vocabulary rate, confidence drop | Catches a new project type where accuracy fell **96% → 65%**, without any labels |
 | **MLOps** | Chronological splits, model card, CI quality gate, Docker, feedback loop, request logging | Trains + evaluates in ~7 s on a laptop CPU |
 
@@ -43,9 +45,11 @@ SiteSense automates the routine reports and escalates the dangerous or uncertain
                 │                explanation)                                                    │  /metrics  /drift
  question ─────▶│ guardrails ─▶ HybridRetriever (BM25 ⊕ LSA, RRF) ─▶ abstain? ─▶ Claude │ extractive │
                 │                                                         grounding score, citations│
+ photo ────────▶│ upload checks ─▶ tiles ─▶ CrackDetector (ONNX Runtime) ─▶ unfamiliar? uncertain? ─▶ auto / human │
  reviewer ─────▶│ /feedback ─▶ feedback.jsonl ─▶ next retrain                                      │
                 └─────────────────────────────────────────────────────────────────────────────────┘
  offline: data/generate_data.py ─▶ sitesense/train.py (select, tune, evaluate) ─▶ artifacts/ ─▶ quality_gate (CI)
+         data/download_vision_data.py ─▶ sitesense/vision_train.py (PyTorch) ─▶ artifacts/vision/*.onnx ─▶ quality_gate (CI)
 ```
 
 ## Quick start (Windows)
@@ -64,8 +68,17 @@ pip install -r requirements.txt
 python data/generate_data.py        # 4,000 reports + 400 drift reports
 python -m sitesense.train           # select models, tune, evaluate, write artifacts/ + MODEL_CARD.md
 python -m sitesense.quality_gate    # CI release gate
-python -m pytest -q                 # 31 tests
+python -m pytest -q                 # 44 tests
 uvicorn app.main:app --port 8000
+```
+
+**Photo model:** the trained ONNX model ships in `artifacts/vision/`, so serving needs only ONNX Runtime. To retrain it
+(about 30 min on a 4-core CPU; downloads ~250 MB of public data):
+
+```bash
+pip install -r requirements-vision.txt
+python data/download_vision_data.py
+python -m sitesense.vision_train
 ```
 
 Docker: `docker build -t sitesense . && docker run -p 8000:8000 sitesense`
@@ -98,7 +111,11 @@ sitesense/rag.py           grounded answering: Claude / extractive, abstention, 
 sitesense/guardrails.py    PII redaction, prompt-injection detection
 sitesense/monitoring.py    PSI, OOV drift, request log + live metrics
 sitesense/train.py         end-to-end training & evaluation → artifacts/metrics.json, MODEL_CARD.md
+sitesense/vision.py        photo serving: upload checks, tiling, ONNX Runtime inference, OOD check, routing
+sitesense/vision_train.py  photo model: candidates, selection, thresholds, ONNX export, robustness + shift evals
 sitesense/quality_gate.py  blocks a release that regresses on business metrics
+data/download_vision_data.py  fetches the public crack datasets (not committed)
+artifacts/vision/          crack_detector.onnx, OOD stats, thresholds, metrics, VISION_MODEL_CARD.md
 app/main.py, app/static/   REST API + dashboard
 tests/                     unit + API tests (no paid API calls)
 INTERVIEW_GUIDE.md         how to present this project + interview Q&A
@@ -117,6 +134,15 @@ INTERVIEW_GUIDE.md         how to present this project + interview Q&A
 9. **Label-free drift detection.** Production labels arrive late. On a solar/EV project batch, PSI = 0.41, OOV rose from 1.1% to 21.4% and confidence fell from 0.95 to 0.63. Accuracy on that batch had dropped to 65%.
 10. **CI quality gate.** A model is only released if macro-F1 ≥ 0.90, Critical recall ≥ 0.95, auto-assign accuracy ≥ 0.93, retrieval R@3 ≥ 0.90, off-topic abstention = 100% and latency ≤ 25 ms.
 
+### Photo model decisions
+
+11. **Pretrained backbone, small model, CPU serving.** MobileNetV3-Small (2.5M parameters, 3.7 MB as ONNX) runs in about 4 ms per patch on CPU, so the API needs no GPU.
+12. **Select on corrupted validation, not clean validation.** Both candidates scored ~0.999 on clean validation, so it could not separate them. Under blur, low light, JPEG, low resolution, rotation and noise, the frozen backbone held up better (mean F1 0.992 vs 0.979). Full fine-tuning had learned this dataset's look. The frozen backbone also trains in 97 s instead of 22 min.
+13. **ONNX Runtime for serving.** The API image doesn't carry PyTorch. A CI check confirms the exported model matches PyTorch (max difference 8e-6).
+14. **Tile big photos.** The model was trained on 227 px close-ups. Shrinking a 4,000 px photo makes a crack vanish or creates false alarms: on wide test photos with one crack, naive resizing scored F1 0.78 vs 0.99 for tiling. Tiles that fire are returned, which gives coarse localisation for free.
+15. **Unfamiliar photos go to a person.** A Mahalanobis distance on the backbone's features flags screenshots, flat colours and other non-concrete images, judged per tile so full-size photos aren't flagged for their scale.
+16. **Evaluate the served artifact.** Every test number is measured on the exported ONNX model through the same code the API runs, including a dataset the model never saw.
+
 ## Error analysis: one worked example
 
 The demo question *"Someone fell off a ladder, what do we do?"* retrieved the **Ladders** section instead of **After a fall**.
@@ -127,6 +153,9 @@ Caveat: the eval set is small (35 questions) and I used it for this error analys
 A fresh held-out question set is needed before claiming it.
 
 ## Honest limitations
+
+- **Photo model under domain shift.** On a second crack dataset from a different source, the model still ranks photos almost perfectly (AUC 0.999), but the threshold tuned on the training source is too strict: recall falls from 98.8% to 71.4%, and the unfamiliar-photo check flags only 1.2% of those photos. Re-tuning just the threshold on 50 labelled photos from the new source restores recall to 97.2% on average (worst of 50 draws: 89.2%). Every new site or camera type needs that calibration step. See `artifacts/vision/VISION_MODEL_CARD.md`.
+- The photo model is binary (crack / no crack). It doesn't measure width or judge structural significance, and the training images are easy, well-lit close-ups.
 
 - **Synthetic data.** Real defect logs are confidential, so the generator simulates their hard properties: noisy text, overlapping vocabulary, context-dependent severity, class imbalance, label noise and a drifted batch. Expect lower accuracy on real data, and re-validate before any use.
 - On this small, keyword-heavy manual, BM25, LSA and hybrid retrieval score the same. Hybrid retrieval is insurance for paraphrased questions. A neural embedder (e.g. a sentence-transformer, behind the same `Embedder` interface) would be the next experiment.
@@ -141,4 +170,5 @@ Use active learning: send the most uncertain reports to reviewers first.
 Use confident-learning to find mislabelled training rows.
 Add a model registry (MLflow) and shadow-deploy new models before promoting them.
 Move the request log to a warehouse with a scheduled drift job, and alert in Slack.
-Add photo input with a vision model, so a report's attached photo informs severity.
+For photos: a per-site calibration workflow (label 50 photos, re-tune the threshold, gate on recall), labelled real site photos,
+and a segmentation model for crack width once there is width-labelled data.
