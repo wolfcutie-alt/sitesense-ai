@@ -1,0 +1,15 @@
+{
+  "config": {
+    "crack_threshold": 0.976757,
+    "confident_threshold": 0.976757,
+    "clear_threshold": 0.817306,
+    "ood_threshold": 51.7101,
+    "model_name": "mobilenet_v3_small_linear_probe",
+    "version": "1.0.0",
+    "trained_at": "2026-12-06T22:51:37.314179+00:00"
+  },
+  "input": {
+    "size": 224,
+    "normalisation": "imagenet"
+  }
+}
