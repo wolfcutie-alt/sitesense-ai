@@ -1,0 +1,6 @@
+# Offline training / export of the photo crack detector (not needed to serve the API)
+#   pip install -r requirements.txt -r requirements-vision.txt
+torch==2.15.0
+torchvision==0.29.2
+onnx==1.23.2
+onnxscript==0.7.2

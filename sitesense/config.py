@@ -14,6 +14,14 @@ REPORTS_CSV = DATA_DIR / "reports.csv"
 DRIFT_CSV = DATA_DIR / "drift_batch.csv"
 QA_EVAL = DATA_DIR / "qa_eval.json"
 
+# Vision (photo inspection). Raw images are downloaded, not committed: python data/download_vision_data.py
+VISION_DATA_DIR = Path(os.getenv("SITESENSE_VISION_DATA", DATA_DIR / "vision"))
+VISION_ARTIFACT_DIR = ARTIFACT_DIR / "vision"
+VISION_CRACK_TARGET_RECALL = 0.99      # crack_threshold: missing a crack costs more than a second look
+VISION_CLEAR_TARGET_RECALL = 0.998     # below clear_threshold we are confident there is no crack
+VISION_CONFIDENT_PRECISION = 0.995     # at or above confident_threshold we are confident there is a crack
+VISION_OOD_PERCENTILE = 99.5           # OOD threshold = this percentile of validation distances
+
 SEVERITIES = ["Low", "Medium", "High", "Critical"]
 RANDOM_STATE = 42
 

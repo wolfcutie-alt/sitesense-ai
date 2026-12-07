@@ -1,5 +1,9 @@
 .venv
 __pycache__
 .pytest_cache
-artifacts
+# text models are trained at build time; the photo model is trained offline (needs PyTorch + GPU/CPU time)
+# and shipped as a versioned ONNX artifact
+artifacts/*
+!artifacts/vision
 .claude
+data/vision
